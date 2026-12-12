@@ -72,7 +72,10 @@ jobs:
       REGEN: ${{ inputs.regen_naskah == 'ya' && '1' || '0' }}
       JOB: jobs/current
       MODEL_SCRIPT: ${{ vars.MODEL_SCRIPT }}
-      MODEL_TTS: ${{ vars.MODEL_TTS }}
+      MODEL_TTS: ${{ vars.MODEL_TTS || 'gemini-3.8-flash-tts' }}
+      TTS_STYLE: ${{ vars.TTS_STYLE || 'Narration' }}
+      TTS_FALLBACK: none
+      TTS_FALLBACK_VOICE: Riko
       MODEL_IMAGE: ${{ vars.MODEL_IMAGE }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
