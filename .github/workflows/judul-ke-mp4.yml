@@ -1,0 +1,203 @@
+name: judul-ke-mp4
+run-name: "🎬 ${{ inputs.judul }} · ${{ inputs.menit }}m"
+
+on:
+  workflow_dispatch:
+    inputs:
+      judul:
+        description: "TULIS JUDUL VIDEO. Itu aja."
+        required: true
+        type: string
+      episode:
+        description: "Kode episode (buat nama file)"
+        required: false
+        default: "EP"
+        type: string
+      menit:
+        description: "Target durasi (menit)"
+        required: false
+        default: "22"
+        type: choice
+        options: ["10", "15", "22", "26", "30", "40"]
+      voice:
+        description: "Nama suara TTS (Riko / Charon / Kore / Fenrir / Orus)"
+        required: false
+        default: "Riko"
+        type: string
+      overlay:
+        description: "Gaya subtitle"
+        required: false
+        default: "cinematic"
+        type: choice
+        options: ["cinematic", "modern_box", "modern_bottom", "clean"]
+      endcard:
+        description: "Efek end-card"
+        required: false
+        default: "bounce"
+        type: choice
+        options: ["bounce", "blur_focus", "wipe", "none"]
+      regen_naskah:
+        description: "Bikin naskah baru walau storyboard sudah ada?"
+        required: false
+        default: "tidak"
+        type: choice
+        options: ["tidak", "ya"]
+      ke_youtube:
+        description: "Langsung upload ke YouTube?"
+        required: false
+        default: "tidak, artifact aja"
+        type: choice
+        options: ["tidak, artifact aja", "ya, privat/unlisted"]
+
+concurrency:
+  group: judul-ke-mp4
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  video:
+    name: Naskah - VO - Gambar - Render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      JUDUL: ${{ inputs.judul }}
+      EPISODE: ${{ inputs.episode }}
+      MENIT: ${{ inputs.menit }}
+      VOICE: ${{ inputs.voice }}
+      OVERLAY: ${{ inputs.overlay }}
+      ENDCARD: ${{ inputs.endcard }}
+      REGEN: ${{ inputs.regen_naskah == 'ya' && '1' || '0' }}
+      JOB: jobs/current
+      MODEL_SCRIPT: ${{ vars.MODEL_SCRIPT }}
+      MODEL_TTS: ${{ vars.MODEL_TTS }}
+      MODEL_IMAGE: ${{ vars.MODEL_IMAGE }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pasang ffmpeg + python deps
+        run: |
+          set -e
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core mediainfo
+          ffmpeg -version | head -1
+          python3 -c "import sys; print('python', sys.version.split()[0])"
+
+      - name: Cek kunci API (kalau kosong, langsung bilang)
+        run: |
+          set -e
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "## ❌ GEMINI_API_KEY belum diisi" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "Repo > Settings > Secrets and variables > Actions > New repository secret" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "GEMINI_API_KEY: ada (${#GEMINI_API_KEY} karakter)" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Pulihkan hasil stage sebelumnya (biar re-run tidak ngulang dari nol)
+        uses: actions/cache@v4
+        with:
+          path: jobs/
+          key: job-${{ github.run_id }}
+          restore-keys: |
+            job-${{ github.run_id }}-
+
+      - name: "1/5 NASKAH (judul -> storyboard.json)"
+        run: |
+          set -e
+          python3 engine/naskah.py | tee /tmp/l1.log
+          python3 - <<'PY'
+          import json, os
+          sb = json.load(open(os.path.join(os.environ["JOB"], "storyboard.json")))
+          n = len(sb["scenes"]); w = sb["estimenarasi"]
+          print(f"## 📝 {n} scene | {w} kata | ~{w/150:.1f} menit | `{sb['project']}`")
+          print("| # | jam | kartu teks | narasi |")
+          print("|---|-----|------------|--------|")
+          t = 0.0
+          for i, s in enumerate(sb["scenes"][:14], 1):
+              d = len(s["narasi"].split()) / 150 * 60
+              t += d
+              print(f"| {i} | {int(t)//60:02d}:{int(t)%60:02d} | {s['kartu_teks'][:22]} | {s['narasi'][:78]} |")
+          if n > 14: print(f"| ... | | | {n-14} scene lagi |")
+          PY
+
+      - name: Simpan checkpoint naskah
+        uses: actions/upload-artifact@v4
+        with:
+          name: 1-naskah-${{ github.run_id }}
+          path: jobs/current/storyboard.json
+          retention-days: 14
+          include-hidden-files: true
+
+      - name: "2/5 SUARA (storyboard -> audio/*.wav)"
+        run: |
+          set -e
+          pip install --quiet edge-tts || true
+          python3 engine/suara.py | tee /tmp/l2.log
+          tail -3 /tmp/l2.log
+
+      - name: "3/5 GAMBAR (storyboard -> images/*.jpg)"
+        run: |
+          set -e
+          python3 engine/visual.py | tee /tmp/l3.log
+          grep -c "OK" /tmp/l3.log || true
+
+      - name: "4/5 RAKIT manifest.json"
+        run: |
+          set -e
+          python3 engine/rakit.py | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: "5/5 RENDER final.mp4"
+        run: |
+          set -e
+          python3 engine/render.py "$JOB/manifest.json" --out "$JOB/out" --keep-work | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "MP4=$(du -h $JOB/out/final.mp4 | cut -f1)" >> "$GITHUB_ENV"
+
+      - name: Simpan VIDEO + subtitle + laporan
+        uses: actions/upload-artifact@v4
+        with:
+          name: mp4-${{ github.run_id }}
+          path: |
+            jobs/current/out/final.mp4
+            jobs/current/out/report.json
+            jobs/current/out/subs/
+            jobs/current/out/check_*.jpg
+            jobs/current/metadata.json
+            jobs/current/storyboard.json
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Upload ke YouTube (opsional)
+        if: ${{ inputs.ke_youtube == 'ya, privat/unlisted' }}
+        run: |
+          set -e
+          python3 engine/upload_youtube.py || echo "⚠️ upload YouTube gagal — MP4 tetap ada di artifact" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Laporkan ke Issue (biar ada riwayat kerja)
+        if: always()
+        run: |
+          set -e
+          S=$(cat "$JOB/out/report.json" 2>/dev/null || echo '{}')
+          TITLE="📼 $JUDUL (run ${{ github.run_id }}) - ${{ job.status }}"
+          BODY="$(python3 - <<'PY'
+          import json, os
+          try:
+              r = json.load(open(os.path.join(os.environ["JOB"], "out", "report.json")))
+          except Exception:
+              r = {}
+          p = r.get("pipeline", {})
+          print("| metrik | nilai |\n|---|---|")
+          for k in ("status", "duration_s", "resolution", "fps", "vcodec", "acodec", "size_mb", "bitrate_kbps", "decode_test", "render_seconds"):
+              if k in r: print(f"| {k} | {r[k]} |")
+          for k in ("scenes", "overlay", "endcard_effect", "backsound", "backsound_volume", "subtitles_burned"):
+              if k in p: print(f"| {k} | {p[k]} |")
+          print("\nMP4: https://github.com/%s/actions/runs/%s  (artifact mp4-%s)" % (os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_RUN_ID"], os.environ["GITHUB_RUN_ID"]))
+          PY
+          )"
+          gh issue create --title "$TITLE" --body "$BODY" --label "auto" || true
+        env:
+          GH_TOKEN: ${{ github.token }}
