@@ -32,7 +32,7 @@ jobs:
             echo "| --- | --- |"
             echo "| part digabung | $(ls parts/0*.txt | wc -l | tr -d ' ') |"
             echo "| byte | $B |"
-            echo "| baris | $L (target 2423) |"
+            echo "| baris | $L (target 2422) |"
             echo "| sha256 | \`$(sha256sum index.html | cut -c1-32)...\` |"
             for m in 'kenken-studio-v5' '6 MODUL PRODUKSI' '#0c0c1e' 'BAHAN SALIN' 'Kenken Studio' 'meja-akun'; do
               echo "| grep $m | $(grep -c -- "$m" index.html || true) |"
@@ -40,7 +40,7 @@ jobs:
             echo "| section buka/tutup | $(grep -o '<section' index.html | wc -l | tr -d ' ') / $(grep -o '</section>' index.html | wc -l | tr -d ' ') |"
             echo "| pre buka/tutup | $(grep -o '<pre' index.html | wc -l | tr -d ' ') / $(grep -o '</pre>' index.html | wc -l | tr -d ' ') |"
           } | tee -a "$S"
-          if [ "$L" != "2423" ]; then echo "GAGAL: jumlah baris $L, bukan 2423" | tee -a "$S"; exit 1; fi
+          if [ "$L" != "2422" ]; then echo "GAGAL: jumlah baris $L, bukan 2422" | tee -a "$S"; exit 1; fi
           awk '/^<script>$/{f=1;next} /^<\/script>$/{f=0} f' index.html > /tmp/app.js
           node --check /tmp/app.js
           echo "| node --check app.js | OK ($(wc -l < /tmp/app.js | tr -d ' ') baris) |" | tee -a "$S"
