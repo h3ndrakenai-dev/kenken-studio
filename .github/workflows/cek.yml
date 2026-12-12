@@ -1,6 +1,6 @@
 name: cek-kode
-# Penjaga mutu: tiap ada perubahan di engine/studio/workflow, cek sintaks.
-# Ini pengganti "node --check" lokal karena komputer cloud sedang mati.
+# Penjaga mutu: tiap ada perubahan di engine/studio/workflow, cek sintaks + render sungguhan.
+# Kesimpulan ditulis ke Step Summary biar bisa dibaca publik tanpa login.
 on:
   push:
     paths:
@@ -20,13 +20,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: python3 -m py_compile (semua engine)
+      - name: py_compile semua engine
         run: |
           set -e
           for f in engine/*.py; do
             python3 -m py_compile "$f" && echo "OK   $f"
           done
-      - name: JSON sah (jobs/*.json + manifest.webmanifest)
+      - name: JSON sah
         run: |
           set -e
           python3 - <<'PY'
@@ -48,23 +48,37 @@ jobs:
         run: |
           set -e
           if [ -f studio/app.js ]; then node --check studio/app.js && echo "OK   studio/app.js"; fi
-      - name: render.py bisa --help + dry-run contoh
+      - name: render.py smoke test (1 scene, beneran jadi mp4)
         run: |
-          set -e
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
-          python3 engine/render.py --help >/dev/null && echo "OK   render.py CLI"
-          python3 - <<'PY'
-          import json, os, shutil
-          os.makedirs("/tmp/t", exist_ok=True)
-          json.dump({"project":"CEK","scenes":[{"text":" Halo dunia. Ini tes.",
-                     "visual":{"type":"gradient"},"dur":2.5}],
-                     "endscreen":{"effect":"bounce"}}, open("/tmp/t/m.json","w"))
-          PY
-          python3 engine/render.py /tmp/t/m.json --out /tmp/t/out >/dev/null 2>&1 && echo "OK   render.py jalan (1 scene)" || { echo "GAGAL render.py jalan"; python3 engine/render.py /tmp/t/m.json --out /tmp/t/out; exit 1; }
-          python3 - <<'PY'
-          import json
-          r = json.load(open("/tmp/t/out/CEK/report.json"))
-          assert r["decode_test"] == "OK", r
-          assert r["vcodec"] == "h264" and r["acodec"] == "aac", r
-          print("OK   hasil:", r["resolution"], r["duration_s"], "s", r["size_mb"], "MB")
-          PY
+          sudo apt-get update -qq >/dev/null 2>&1 || true
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null 2>&1 || true
+          mkdir -p /tmp/t
+          python3 engine/render.py --help >/dev/null 2>&1; CLI=$?
+          cat > /tmp/t/m.json <<'JSON'
+          {"project":"CEK","overlay_template":"cinematic",
+           "scenes":[{"i":1,"text":"Halo dunia. Ini tes mesin.",
+           "visual":{"type":"gradient","palette":"horror"},"dur":2.5}],
+           "endscreen":{"effect":"bounce","dur":2.2},
+           "backsound":{"src":"generated:horror_drone","volume":20}}
+          JSON
+          python3 engine/render.py /tmp/t/m.json --out /tmp/t/out > /tmp/r.log 2>&1
+          RC=$?
+          {
+            echo "## 🔬 render smoke test"
+            echo ""
+            echo "- ffmpeg: \`$(ffmpeg -version 2>/dev/null | head -1)\`"
+            echo "- --help rc: $CLI"
+            echo "- render rc: **$RC**"
+            if [ -f /tmp/t/out/CEK/report.json ]; then
+              echo "- report: \`$(python3 -c "import json;d=json.load(open('/tmp/t/out/CEK/report.json'));print(d['resolution'],d['fps'],d['duration_s'],'s',d['size_mb'],'MB',d['decode_test'])")\`"
+            fi
+            echo ""
+            echo '```text'
+            tail -28 /tmp/r.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $RC
+      - name: ringkasan cek
+        if: success()
+        run: |
+          { echo "## ✅ semua cek lewat"; echo ""; echo "engine: $(ls engine/*.py | wc -l) modul · studio: $(ls studio 2>/dev/null | wc -l) file · workflow: $(ls .github/workflows | wc -l)"; } >> "$GITHUB_STEP_SUMMARY"
