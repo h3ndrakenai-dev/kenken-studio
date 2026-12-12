@@ -154,6 +154,7 @@ jobs:
       - name: "5/5 RENDER final.mp4"
         run: |
           set -e
+          python3 engine/tambal.py
           python3 engine/render.py "$JOB/manifest.json" --out "$JOB/out" --keep-work | tee -a "$GITHUB_STEP_SUMMARY"
           echo "MP4=$(du -h $JOB/out/final.mp4 | cut -f1)" >> "$GITHUB_ENV"
 

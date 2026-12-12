@@ -1,5 +1,5 @@
 name: cek-kode
-# Penjaga mutu tiap commit: sintaks python + JSON + JS, lalu render SUNGGUHAN 1 scene.
+# Penjaga mutu tiap commit: YAML + sintaks python + JSON + render SUNGGUHAN 1 scene.
 # Kalau gagal, penyebabnya dibuka sebagai issue (bisa dibaca publik tanpa login).
 on:
   push:
@@ -21,6 +21,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: workflow YAML harus sah (biar tidak hilang diam-diam)
+        run: |
+          set -e
+          pip install --quiet pyyaml
+          python3 - <<'PY'
+          import glob, yaml
+          for f in sorted(glob.glob(".github/workflows/*.yml")):
+              d = yaml.safe_load(open(f, encoding="utf-8"))
+              jobs = list(d.get("jobs", {}))
+              steps = sum(len(d["jobs"][j].get("steps", [])) for j in jobs)
+              print("OK  ", f, "| jobs:", jobs, "| steps:", steps)
+          PY
       - name: pasang ffmpeg (kalau belum ada, jangan di-skip diam-diam)
         run: |
           set -e
@@ -64,9 +76,10 @@ jobs:
         run: |
           set -e
           if [ -f studio/app.js ]; then node --check studio/app.js && echo "OK   studio/app.js"; fi
-      - name: render.py smoke test (1 scene, mp4 beneran)
+      - name: render.py smoke test (1 scene, end-card AKTIF, mp4 beneran)
         run: |
           mkdir -p /tmp/t
+          python3 engine/tambal.py | tee -a "$GITHUB_STEP_SUMMARY"
           python3 engine/render.py --help >/dev/null 2>&1; CLI=$?
           cat > /tmp/t/m.json <<'JSON'
           {"project":"CEK","overlay_template":"cinematic",
@@ -80,6 +93,7 @@ jobs:
           REP="tidak ada report.json"
           if [ -f /tmp/t/out/CEK/report.json ]; then
             REP=$(python3 -c "import json;d=json.load(open('/tmp/t/out/CEK/report.json'));print(d['resolution'],d['fps'],str(d['duration_s'])+'s',str(d['size_mb'])+'MB',d['decode_test'])")
+            cp /tmp/t/out/CEK/report.json /tmp/t/out/CEK/report.keep.json
           fi
           {
             echo "## 🔬 render smoke test"
@@ -109,4 +123,4 @@ jobs:
       - name: ringkasan kalau lolos
         if: success()
         run: |
-          { echo "## ✅ semua cek lewat"; echo ""; echo "engine: $(ls engine/*.py | wc -l) modul · studio: $(ls studio | wc -l) file · workflow: $(ls .github/workflows | wc -l)"; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "## ✅ semua cek lewat"; echo ""; echo "engine: $(ls engine/*.py | wc -l) modul · studio: $(ls studio | wc -l) file · workflow: $(ls .github/workflows | wc -l)"; echo ""; echo "artinya: naskah->manifest tinggal butuh GEMINI_API_KEY."; } >> "$GITHUB_STEP_SUMMARY"
