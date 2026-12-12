@@ -58,6 +58,7 @@ BACKSOUND_LAVFI = {
 }
 FONT = "DejaVu Sans"
 
+
 # ------------------------------------------------------------------ util
 def die(msg, code=2):
     sys.stderr.write("ERROR: %s\n" % msg)
@@ -235,7 +236,9 @@ def split_chunks(text, max_chars=42, max_words=7):
                 cur = x
             else:
                 cur = cand
-        return out
+        if cur:
+            out.append(cur)
+    return out
 
 
 def build_cues(scenes, lead=0.10, tail=0.18):
@@ -271,7 +274,7 @@ def build_cues(scenes, lead=0.10, tail=0.18):
             a = out[-1][1] + 0.03
         b = max(b, a + 0.7)
         out.append((a, b, t))
-    return cues if False else out
+    return out
 
 
 def whisper_cues(words, off, dur, gap=0.45, maxc=42, maxw=7, lead=0.05):
@@ -455,7 +458,7 @@ def render_endcard(m, work, fps):
         y = "h*0.40-h*0.30*abs(cos(5.1*t))*exp(-1.7*t)"
         parts = [base, dt(ch, fb, "white", x="(w-text_w)/2", y=y, shadow="black@0.85"),
                  dt(hd, fs, "0xF2C36B", x="(w-text_w)/2", y="%s+text_h*1.6" % yline,
-                    alpha="min(1,max(0,(t-0.9)/0.45))")] + fo
+                    alpha="min(1,max(0,(t-0.9)/0.45))")]
         sh(["-f", "lavfi", "-i", bg, "-t", "%.3f" % dur, "-vf", ",".join(parts), "-an"] +
            ENC_V + ["-r", "%g" % fps] + TIMESCALE + [out])
     elif fx == "blur_focus":
@@ -470,7 +473,7 @@ def render_endcard(m, work, fps):
         sh(["-f", "lavfi", "-i", bg, "-t", "%.3f" % dur, "-vf", ",".join(parts), "-an"] +
            ENC_V + ["-r", "%g" % fps] + TIMESCALE + [out])
     else:  # wipe: xfade wipeleft dari kartu kosong ke kartu brand
-        card = ("%s,%s,%s" % (base, dt(ch, fb, "white", x="(w-text_w)/2", y="(h-text_h)/2"),
+        card = "%s,%s,%s" % (base, dt(ch, fb, "white", x="(w-text_w)/2", y="(h-text_h)/2"),
                              dt(hd, fs, "0xF2C36B", x="(w-text_w)/2", y="%s+text_h*1.6" % yline))
         fc = ("[0:v]%s[aa];[1:v]%s[bb];[aa][bb]"
               "xfade=transition=wipeleft:duration=0.7:offset=0.15,%s[v]"
