@@ -88,6 +88,8 @@ code{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius
   transition:.15s border-color,.15s background;
 }
 .svcItem:hover{border-color:rgba(227,76,66,.55)}
+.svcItem:hover .svcName2{color:#ffe1dc}
+.svcItem{cursor:pointer}
 .svcItem.on{border-color:rgba(227,76,66,.9);background:linear-gradient(90deg,rgba(179,36,31,.28),rgba(36,29,46,.6))}
 .mono{
   width:38px;height:38px;display:grid;place-items:center;border-radius:10px;
@@ -102,7 +104,7 @@ code{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius
 .dot.low{background:var(--warn)}
 .dot.off{background:var(--blood2)}
 .sub{margin:-2px 0 10px 0;padding-left:2px;display:flex;flex-direction:column;gap:6px}
-.subRow{
+.subRow{cursor:pointer;
   display:grid;grid-template-columns:minmax(0,1fr) 74px 58px;gap:8px;align-items:center;
   background:#100d15;border:1px solid var(--line);border-left:3px solid rgba(227,76,66,.5);
   border-radius:8px;padding:7px 9px;
@@ -130,6 +132,60 @@ code{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius
 .okBox{background:rgba(84,185,140,.08);border:1px solid rgba(84,185,140,.35);border-radius:var(--rs);padding:10px 12px;font-size:11.8px;color:#cfe8d9;line-height:1.5}
 .okBox b{color:#a8e6c6}
 .linkRow{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+/* --- launcher & layar layanan --- */
+.svcMid{min-width:0}
+.svcGo{display:block;color:inherit;text-decoration:none;min-width:0}
+.svcGo .svcName{color:#ffe1dc}
+.svcName2{font-size:14px;font-weight:650;line-height:1.3;color:#f3e7e2}
+.svcItem.on .svcName2{color:#ffe1dc}
+.svcExt{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;flex:0 0 28px;
+  border:1px solid var(--line2);background:#0f0c13;color:#cfe8d9;text-decoration:none;font-size:13px}
+.svcExt:hover{border-color:rgba(227,76,66,.8);color:#ffd9d2}
+.svcPickLbl{font-size:11px;color:var(--dim);letter-spacing:.04em}
+.frLoad{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  height:clamp(300px,52vh,560px);color:var(--muted);font-size:12.6px}
+.sp{width:34px;height:34px;border-radius:50%;border:2px solid rgba(227,76,66,.25);border-top-color:#e34c42;animation:sp .9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.svcGo .svcName:hover{text-decoration:underline}
+.svcRight{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.svcPick{background:transparent;border:1px solid var(--line2);border-radius:999px;color:var(--muted);
+  font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;padding:3px 8px;cursor:pointer}
+.svcPick:hover{border-color:rgba(227,76,66,.7);color:#ffd9d2}
+.svcItem.on .svcPick{border-color:rgba(227,76,66,.8);color:#ffd9d2}
+.svcAdd{width:100%;margin-top:2px}
+.screen{padding:0 15px 4px}
+.scrBar{position:sticky;top:var(--topH,74px);z-index:20;background:#0d0b11;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+  background:#0d0b11;border:1px solid var(--line);border-radius:10px 10px 0 0;padding:8px 10px;border-bottom:none}
+.scrUrl{font-family:var(--mono);font-size:11.4px;color:#9db8ad;overflow-wrap:anywhere;min-width:0;flex:1 1 200px}
+.scrActs{position:relative;z-index:7;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.scrEdit{background:#0d0b11;border:1px solid var(--line);border-top:none;padding:9px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.scrEdit[hidden]{display:none}
+.scrEdit .fld{flex:1 1 240px;min-width:0}
+.screen{position:relative}
+.frameHost{position:relative;z-index:1;border:1px solid var(--line);border-top:none;border-radius:0 0 10px 10px;overflow:hidden;background:#0b090e}
+.frWrap{position:relative;width:100%;height:clamp(360px,62vh,720px);background:#0b090e}
+.frX{position:absolute;bottom:12px;right:12px;z-index:24;width:40px;height:40px;cursor:pointer;pointer-events:auto;
+  background:rgba(12,9,14,.92);border:1px solid rgba(227,76,66,.8);border-radius:50%;color:#ffd9d2;
+  font-size:21px;line-height:1;display:grid;place-items:center;box-shadow:0 6px 18px -6px #000}
+.frX:hover{background:#3a1620;color:#fff}
+.frWrap iframe{position:relative;z-index:0;width:100%;height:100%;border:0;display:block;background:#0b090e}
+.frHint{padding:9px 11px;font-size:11.6px;color:#f0dfb9;background:rgba(224,179,74,.08);border-top:1px solid var(--line)}
+.frHint a{color:#ffd9d2}
+.fb{padding:clamp(16px,4vw,30px);text-align:center}
+.fbMono{width:54px;height:54px;margin:0 auto 12px;display:grid;place-items:center;border-radius:14px;
+  font-size:15px;font-weight:800;color:#ffdcd6;background:#0f0c13;border:1px solid rgba(227,76,66,.55)}
+.fb h4{font-size:17px;margin-bottom:7px;color:#f6ece2}
+.fb .why{font-size:12.2px;color:var(--muted);line-height:1.6;max-width:560px;margin:0 auto 14px}
+.fb .why code{font-size:11.4px}
+.btn.big{padding:12px 22px;font-size:14.5px;border-radius:999px;display:inline-flex;gap:8px;align-items:center;text-decoration:none}
+.fbAlt{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:11px}
+.fbAlt a{font-size:12px;color:#e8cfc8;text-decoration:none;border:1px solid var(--line2);border-radius:999px;padding:5px 11px}
+.fbAlt a:hover{border-color:rgba(227,76,66,.7);background:#221a28}
+.fbNote{font-size:11.4px;color:var(--dim);line-height:1.6;max-width:560px;margin:13px auto 0}
+.openRow{display:flex;flex-wrap:wrap;gap:7px}
+.openRow a{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:650;text-decoration:none;
+  color:#ffe1dc;background:var(--panel2);border:1px solid var(--line2);border-radius:999px;padding:6px 12px}
+.openRow a:hover{border-color:rgba(227,76,66,.75);background:#221a28}
 .tabs{display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap}
 .tab{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:650;color:var(--muted)}
 .tab.on{color:#ffe7e3;border-color:rgba(227,76,66,.75);background:linear-gradient(180deg,#2c1a22,#1b1218)}
@@ -212,9 +268,12 @@ select.sel{background:#0b090e;border:1px solid var(--line2);border-radius:7px;co
 .right{text-align:right;font-variant-numeric:tabular-nums}
 .modal{position:fixed;inset:0;z-index:60;display:none;align-items:flex-start;justify-content:center;padding:22px 16px;overflow-y:auto}
 .modal.on{display:flex}
-.modal .bg{position:fixed;inset:0;background:rgba(4,3,6,.78);backdrop-filter:blur(3px)}
-.box{position:relative;max-width:780px;width:100%;background:linear-gradient(180deg,#1a1521,#100d14);border:1px solid rgba(227,76,66,.4);border-radius:var(--r);box-shadow:0 40px 80px -30px #000}
-.box .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.modal .bg{position:fixed;inset:0;z-index:0;background:rgba(4,3,6,.78);backdrop-filter:blur(3px)}
+.box{position:relative;z-index:2;max-width:780px;width:100%;background:linear-gradient(180deg,#1a1521,#100d14);border:1px solid rgba(227,76,66,.4);border-radius:var(--r);box-shadow:0 40px 80px -30px #000}
+.box .hd{position:sticky;top:0;z-index:12;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:14px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#1b1622,#151120)}
+.box .hd .x{cursor:pointer;z-index:14;position:relative}
+.x:focus-visible,.btn:focus-visible{outline:2px solid rgba(227,76,66,.85);outline-offset:2px}
 .box .hd h3{font-size:16px}
 .box .bd{padding:15px 16px}
 .x{background:transparent;border:1px solid var(--line2);border-radius:8px;width:32px;height:32px;font-size:16px;line-height:1;color:var(--muted);flex:0 0 32px}
@@ -283,6 +342,76 @@ textarea.ta{min-height:92px;line-height:1.55;resize:vertical}
   .top,.tab,.btn,.linkRow{break-inside:avoid}
   body{background:#0a080c}
 }
+/* =========================================================
+   v5 SKIN — layer tambahan (tidak mengganti struktur/handler v4)
+   Tema: hero gelap #0c0c1e + aksen merah #ff2d2d, kartu modul,
+   radius besar, spacing lega, mobile-first.
+   ========================================================= */
+:root{
+  --red:#ff2d2d; --red2:#ff7a4d; --redSoft:rgba(255,45,45,.13);
+  --panelv:#141122; --linev:rgba(255,255,255,.075);
+  --rv:18px; --rv2:13px;
+  --shv:0 22px 46px -26px rgba(0,0,0,.9);
+  --sans:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+body{
+  font-family:var(--sans);
+  background-image:
+    radial-gradient(1120px 560px at 6% -14%, rgba(255,45,45,.17), transparent 60%),
+    radial-gradient(840px 520px at 112% 2%, rgba(126,42,120,.15), transparent 58%),
+    linear-gradient(180deg,#0c0c1e 0%, #0a0a17 46%, #08070f 100%);
+}
+.sigil{background:linear-gradient(150deg,#ff2d2d,#8f1310 70%);border-color:rgba(255,122,77,.5);box-shadow:0 0 0 1px rgba(0,0,0,.55), 0 10px 26px -12px rgba(255,45,45,.75)}
+.card{border-radius:var(--rv);border-color:var(--linev);box-shadow:var(--shv)}
+.top{border-radius:22px}
+.btn{cursor:pointer;border-radius:999px}
+.btn.primary{background:linear-gradient(180deg,#ff2d2d,#b81c1c);border-color:rgba(255,122,77,.55);color:#fff5f2;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.btn.primary:hover{background:linear-gradient(180deg,#ff4747,#c82020)}
+a.btn{display:inline-flex;align-items:center;gap:5px;text-decoration:none;line-height:1.2}
+.tabs{gap:8px}
+.tab{border-radius:999px;border:1px solid var(--linev);background:rgba(255,255,255,.035);padding:9px 15px}
+.tab.on{background:linear-gradient(135deg,#ff2d2d,#a91b1b);border-color:transparent;color:#fff;box-shadow:0 12px 26px -14px rgba(255,45,45,.9)}
+.tab.on .cnt{background:rgba(0,0,0,.28);color:#ffd9d2}
+.kpiRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.kpi{display:flex;align-items:baseline;gap:6px;padding:8px 12px;border-radius:12px;
+  background:rgba(255,255,255,.045);border:1px solid var(--linev)}
+.kpi b{font-size:14px;color:#ffb3a8;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.kpi span{font-size:11px;color:var(--muted)}
+.modGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,272px),1fr));gap:14px}
+.modCard{position:relative;display:flex;flex-direction:column;gap:0;min-width:0;
+  padding:15px 15px 14px;border-radius:var(--rv);
+  background:linear-gradient(160deg,rgba(32,24,42,.94),rgba(16,14,24,.96));
+  border:1px solid var(--linev);box-shadow:0 18px 34px -26px #000;transition:.16s transform,.16s border-color}
+.modCard:hover{transform:translateY(-2px);border-color:rgba(255,45,45,.42)}
+.modNo{position:absolute;top:14px;right:15px;font:600 11px/1 var(--mono);letter-spacing:.14em;color:#7b7080}
+.modIco{width:42px;height:42px;display:grid;place-items:center;font-size:20px;border-radius:13px;
+  background:linear-gradient(140deg,rgba(255,45,45,.26),rgba(255,122,77,.10));border:1px solid rgba(255,45,45,.32)}
+.modName{margin:11px 0 5px;font-size:16px;font-weight:800;letter-spacing:.005em;overflow-wrap:anywhere}
+.modJob{margin:0 0 11px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.modChips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:11px}
+.chip{font:600 10.5px/1 var(--mono);padding:6px 8px;border-radius:8px;color:#d3cad3;
+  background:rgba(255,255,255,.05);border:1px solid var(--linev)}
+.modOut{margin:0 0 12px;font-size:11.5px;line-height:1.5;color:#93d8bc;
+  padding:8px 10px;border-radius:var(--rv2);background:rgba(84,185,140,.09);border:1px solid rgba(84,185,140,.22)}
+.modOut b{color:#b9ead4;font-weight:700}
+.modFoot{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+.bahan{margin-top:14px}
+.bahan h4{margin:16px 0 7px;font:700 11.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#ffb9b2}
+.bahan h4:first-child{margin-top:0}
+.bahan pre{max-height:280px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.flow8{display:flex;flex-wrap:wrap;gap:8px}
+.flow8 span{font:600 11px/1 var(--mono);padding:8px 10px;border-radius:999px;
+  background:rgba(255,255,255,.045);border:1px solid var(--linev);color:#cabfd0}
+.honest{font-size:12px;line-height:1.6;color:#f0c9a8;background:rgba(232,162,74,.09);
+  border:1px solid rgba(232,162,74,.26);border-radius:var(--rv2);padding:10px 12px}
+@media (max-width:600px){
+  .modGrid{grid-template-columns:1fr;gap:12px}
+  .modCard{padding:14px 13px 13px}
+  .kpiRow{gap:6px}
+  .kpi{padding:7px 10px;flex:1 1 calc(50% - 6px)}
+  .tab{padding:8px 12px;font-size:12px}
+}
+/* ============ /v5 SKIN ============ */
 </style>
 </head>
 <body>
@@ -298,8 +427,17 @@ textarea.ta{min-height:92px;line-height:1.55;resize:vertical}
   <div class="topActions">
     <button class="btn ghost" data-open="secModal">🔒 Catatan Aman</button>
     <button class="btn ghost" data-open="promptModal">Prompt.txt</button>
+    <button class="btn ghost" data-tab="studio">Studio</button>
     <button class="btn" id="installBtn" hidden>⤓ Pasang aplikasi</button>
     <button class="btn primary" id="copyAll">Salin Ringkasan Alur</button>
+  </div>
+  <div class="kpiRow">
+    <div class="kpi"><b>6</b><span>modul alur</span></div>
+    <div class="kpi"><b>5</b><span>tahap kerja</span></div>
+    <div class="kpi"><b>±10s</b><span>1 klip Flow</span></div>
+    <div class="kpi"><b>20s</b><span>segmen manifest</span></div>
+    <div class="kpi"><b>25%</b><span>volume backsound</span></div>
+    <div class="kpi"><b>0</b><span>sandi di file ini</span></div>
   </div>
 </header>
 
@@ -320,8 +458,9 @@ textarea.ta{min-height:92px;line-height:1.55;resize:vertical}
           <span style="font-weight:750;color:#ffd9d2;font-variant-numeric:tabular-nums" id="credTotal">0</span>
         </div>
         <div class="note" style="margin-top:6px">Kredit diisi <b>manual</b> olehku, bukan realtime dari layanan mana pun. Angka di sini cuma patokan sisa kuota.</div>
+        <div class="openRow" id="quickOpen" style="margin-top:9px"></div>
         <div class="linkRow">
-          <button class="btn mini" id="openChrome">Buka tab Chrome (Flow / AI Studio)</button>
+          <button class="btn mini ghost svcAdd" id="addSvcBtn">+ Tambah layanan sendiri</button>
           <button class="btn mini ghost" id="resetCred">Reset kredit contoh</button>
         </div>
       </div>
@@ -367,12 +506,114 @@ textarea.ta{min-height:92px;line-height:1.55;resize:vertical}
     <div class="tabs">
       <button class="tab on" data-tab="pipeline">Pipeline DUNIA_MK</button>
       <button class="tab" data-tab="studio">Studio <span class="cnt" id="cntStudio">0</span></button>
-      <button class="tab" data-tab="account">Ruang Kerja Akun</button>
+      <button class="tab" data-tab="account">Layar Layanan</button>
       <button class="tab" data-tab="checklist">Checklist <span class="cnt" id="cntChk">0/15</span></button>
     </div>
 
     <!-- ---- PIPELINE ---- -->
     <div class="pane on" id="pane-pipeline">
+      <section class="card">
+        <div class="cardHd">
+          <h2>6 MODUL PRODUKSI</h2>
+          <span class="note" style="font-size:11.5px">urutan kerja · tiap tombol = alat asli, bukan tombol hiasan</span>
+        </div>
+        <div class="cardBd">
+          <p class="honest" style="margin-bottom:14px"><b>Cara baca:</b> <b>Panel</b> = pindahkan panel kanan ke layanan itu. <b>Buka ↗</b> = tab baru pakai login Chrome-mu. <b>Salin</b> = brief/prompt/manifest masuk clipboard. Halaman ini <b>tidak bisa</b> bikin MP4 atau manggil API — dia menghasilkan surat kerja buat mesin render di PC.</p>
+          <div class="modGrid">
+
+            <div class="modCard" id="mod-naskah">
+              <span class="modNo">01</span>
+              <div class="modIco">📜</div>
+              <h3 class="modName">Naskah / Cerita</h3>
+              <p class="modJob">Brief ke Antigravity pakai skill cerita bersambung. Output sinopsis + naskah pendek dengan hook 3 detik pertama.</p>
+              <div class="modChips"><span class="chip">skill: long-story</span><span class="chip">±450 kata</span><span class="chip">bahasa ID</span></div>
+              <p class="modOut"><b>Hasil:</b> naskah final + judul episode</p>
+              <div class="modFoot">
+                <button class="btn mini primary" data-pick="antigravity">Panel</button>
+                <a class="btn mini" href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">Buka ↗</a>
+                <button class="btn mini ghost" data-copytext="briefNaskah">Salin brief</button>
+              </div>
+            </div>
+
+            <div class="modCard" id="mod-vo">
+              <span class="modNo">02</span>
+              <div class="modIco">🎙️</div>
+              <h3 class="modName">Script &amp; Voice Over</h3>
+              <p class="modJob">Tempel naskah ke AI Studio, pakai TTS + persona suara, generate, lalu unduh dan beri nama urut VO_01 sampai VO_14.</p>
+              <div class="modChips"><span class="chip">gemini-3.0-flash-tts</span><span class="chip">persona: Riko</span><span class="chip">14 file</span></div>
+              <p class="modOut"><b>Hasil:</b> VO_01…VO_14.mp3</p>
+              <div class="modFoot">
+                <button class="btn mini primary" data-pick="aistudio">Panel</button>
+                <a class="btn mini" href="https://aistudio.google.com/generate_speech" target="_blank" rel="noopener noreferrer">Buka ↗</a>
+                <button class="btn mini ghost" data-copytext="briefVo">Salin brief</button>
+              </div>
+            </div>
+
+            <div class="modCard" id="mod-visual">
+              <span class="modNo">03</span>
+              <div class="modIco">🎬</div>
+              <h3 class="modName">Visual / Adegan</h3>
+              <p class="modJob">Isi Character Bible dulu (BRIEFING 0) biar wajah konsisten kata per kata, baru minta klip pendek per adegan di Flow.</p>
+              <div class="modChips"><span class="chip">Character Bible</span><span class="chip">klip ±10s</span><span class="chip">1 adegan = 1 klip</span></div>
+              <p class="modOut"><b>Hasil:</b> klip BDPS_EP__-01… dengan nama berurutan</p>
+              <div class="modFoot">
+                <button class="btn mini primary" data-pick="flow">Panel</button>
+                <a class="btn mini" href="https://flow.google.com/" target="_blank" rel="noopener noreferrer">Buka ↗</a>
+                <button class="btn mini ghost" data-tab="studio">Isi Bible</button>
+              </div>
+            </div>
+
+            <div class="modCard" id="mod-overlay">
+              <span class="modNo">04</span>
+              <div class="modIco">✨</div>
+              <h3 class="modName">Overlay &amp; Judul</h3>
+              <p class="modJob">4 preset overlay (no template / modern bottom / breaking news / motivational) + efek end-card. DUNIA_MK tetap tanpa subtitle burn-in.</p>
+              <div class="modChips"><span class="chip">4 preset</span><span class="chip">tanpa subtitle</span><span class="chip">end-card: bounce</span></div>
+              <p class="modOut"><b>Hasil:</b> blok .ass siap tempel ke proyek</p>
+              <div class="modFoot">
+                <button class="btn mini primary" data-copytext="blockAss">Salin blok ASS</button>
+                <button class="btn mini ghost" data-tab="studio">Preset di Studio</button>
+              </div>
+            </div>
+
+            <div class="modCard" id="mod-render">
+              <span class="modNo">05</span>
+              <div class="modIco">⚙️</div>
+              <h3 class="modName">Render &amp; Rakit</h3>
+              <p class="modJob">Yang disalin: manifest.json (segmen 20 detik, backsound 25%) dan perintah FFmpeg yang sudah memakai prefix proyekmu.</p>
+              <div class="modChips"><span class="chip">manifest.json</span><span class="chip">FFmpeg</span><span class="chip">1080x1920 · 29fps</span></div>
+              <p class="modOut"><b>Hasil:</b> 1 file mp4 utuh (dibuat di PC / cloud render)</p>
+              <div class="modFoot">
+                <button class="btn mini primary" data-copytext="manifestJson">Salin manifest</button>
+                <button class="btn mini" data-copytext="ffWin">FFmpeg Win</button>
+                <button class="btn mini ghost" data-copytext="ffUnix">FFmpeg Linux</button>
+              </div>
+            </div>
+
+            <div class="modCard" id="mod-meta">
+              <span class="modNo">06</span>
+              <div class="modIco">📤</div>
+              <h3 class="modName">Metadata &amp; Upload</h3>
+              <p class="modJob">Blok judul, deskripsi, bab, dan tag siap tempel; upload + end-screen dilakukan di YouTube Studio.</p>
+              <div class="modChips"><span class="chip">judul ≤100</span><span class="chip">tag 10–15</span><span class="chip">deskripsi + bab</span></div>
+              <p class="modOut"><b>Hasil:</b> video tayang dengan metadata rapi</p>
+              <div class="modFoot">
+                <button class="btn mini primary" data-pick="yt">Panel</button>
+                <a class="btn mini" href="https://studio.youtube.com/" target="_blank" rel="noopener noreferrer">Buka ↗</a>
+                <button class="btn mini ghost" data-copytext="briefSeo">Salin blok SEO</button>
+              </div>
+            </div>
+
+          </div>
+          <div class="hr"></div>
+          <h4 style="font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ember);margin:0 0 9px">Pola kerja generator (8 langkah, ditiru di manifest)</h4>
+          <div class="flow8">
+            <span>1 INGEST</span><span>2 SCRIPT</span><span>3 VOICES</span><span>4 VISUALS</span>
+            <span>5 MOTION</span><span>6 OVERLAY</span><span>7 VALIDATE</span><span>8 DELIVER</span>
+          </div>
+        </div>
+      </section>
+
       <section class="card">
         <div class="cardHd">
           <h2>PIPELINE · 5 TAHAP (NASKAH → UPLOAD)</h2>
@@ -504,6 +745,161 @@ textarea.ta{min-height:92px;line-height:1.55;resize:vertical}
       </section>
 
       <section class="card">
+        <div class="cardHd">
+          <h2>BAHAN SALIN · BRIEF + MANIFEST</h2>
+          <span class="tagline">isi tetap, tinggal tempel</span>
+        </div>
+        <div class="cardBd bahan">
+
+          <h4>Brief naskah (modul 01) <button class="btn mini" data-copytext="briefNaskah" style="margin-left:8px">Salin</button></h4>
+<pre class="code" id="briefNaskah">TULIS 1 EPISODE CERITA HOROR BERSAMBUNG untuk kanal YouTube DUNIA_MK.
+- Bahasa Indonesia, gaya narasi lisan, kalimat pendek, mudah dibaca TTS.
+- Panjang voice-over: ±450 kata (target video ±40 detik sampai 1 menit).
+- Hook: kalimat pertama harus menghentikan scroll dalam 3 detik.
+- Struktur: HOOK - KONTEKS (2 kalimat) - ESKALASI (3 beat) - TWIST - PENUTUS + pancingan episode berikutnya.
+- Nama tokoh dan ciri fisik WAJIB sama dengan Character Bible (tempel deskripsinya di bawah).
+- Format keluaran:
+  1) Judul episode, maks 60 karakter, tanpa clickbait kosong.
+  2) Naskah bernomor 01-14, satu baris satu kalimat (satu baris = satu file VO).
+  3) Daftar adegan: 1 baris = 1 klip ±10 detik, tulis visualnya kata per kata.
+- Tanpa subtitle di video. Tanpa musik berhak cipta. Tanpa unsur yang melanggar kebijakan YouTube.
+
+CHARACTER BIBLE (tempel):
+- (nama) / (peran) / wajah: ... / rambut: ... / baju: ... / warna khas: ...</pre>
+
+          <h4>Brief voice over (modul 02) <button class="btn mini" data-copytext="briefVo" style="margin-left:8px">Salin</button></h4>
+<pre class="code" id="briefVo">BACA NASKAH BERIKUT SEBAGAI VOICE-OVER HOROR BAHASA INDONESIA.
+- Model suara: gemini-3.0-flash-tts, persona: Riko.
+- Tempo sedang ke cepat; tekanan naik di beat eskalasi; melambat dan pelan di twist.
+- Jangan ucapkan tanda baca, jangan tambah sapaan pembuka atau penutup.
+- Output: satu file audio per baris naskah, urutan 01 sampai 14.
+- Ganti nama unduhan jadi VO_01.mp3 sampai VO_14.mp3 (kalau nomornya beda, samakan saat render).
+
+NASKAH:
+(tempel naskah bernomor di sini)</pre>
+
+          <h4>Blok overlay .ass (modul 04) <button class="btn mini" data-copytext="blockAss" style="margin-left:8px">Salin</button></h4>
+<pre class="code" id="blockAss">[Script Info]
+Title: DUNIA_MK - modern_bottom
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Label,Plus Jakarta Sans,54,&amp;H00FFFFFF,&amp;H00FFFFFF,&amp;H00121212,&amp;H80000000,-1,0,0,0,100,100,1.2,0,1,3,2,2,60,60,300,1
+Style: Banner,Plus Jakarta Sans,46,&amp;H00FFFFFF,&amp;H00FFFFFF,&amp;H00B3241F,&amp;H80B3241F,-1,0,0,0,100,100,0.8,0,4,0,0,8,54,54,120,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.20,0:00:03.00,Label,,0,0,0,,EP 09 - JANGAN NOLEH
+Dialogue: 0,0:00:03.00,0:00:09.00,Label,,0,0,0,,Lorong lantai tiga
+
+# Pilihan preset overlay:
+# no_template    -&gt; kosongkan seluruh [Events], video + audio saja
+# modern_bottom  -&gt; Style Label, Alignment 2, MarginV 300 (contoh di atas)
+# breaking_news  -&gt; Style Banner (atas, BorderStyle 4, warna latar #B3241F)
+# motivational   -&gt; Style Quote, Alignment 5, FadeInAndOut(120,250)
+# Aturan DUNIA_MK: TANPA subtitle burn-in. Overlay cuma label episode.
+# End-card: bounce (bawaan) / blur / wipe / none - lihat blok FFmpeg di bawah.</pre>
+
+          <h4>Blok metadata &amp; upload (modul 06) <button class="btn mini" data-copytext="briefSeo" style="margin-left:8px">Salin</button></h4>
+<pre class="code" id="briefSeo">JUDUL (pilih satu, maks 100 karakter, kata kunci paling depan):
+1) JANGAN NOLEH - EP 09 · Suara di Lorong Lantai 3
+2) Kamera Rekaman Lorong Lantai 3 (Jam 02.14)
+3) EP 09 · Kalau Namamu Dipanggil, Jangan Menjawab
+
+DESKRIPSI:
+Episode 09. rekaman lorong lantai 3. Kalau kamu dengar namamu dipanggil, jangan menoleh.
+Storyline bersambung tiap minggu. Tulis di kolom komentar: bagian mana yang paling bikin tidak nyaman.
+00:00 Hook
+00:06 Rekaman
+00:28 Twist
+00:38 Penutup
+Produksi: DUNIA_MK · naskah, voice over, dan visual dibantu alat AI (diverifikasi manual).
+Tidak ada subtitle karena desain video memang tanpa teks.
+
+TAG (tempel, 10-15 butir):
+cerita horor, horor indonesia, cerita mistis, penampakan, rekaman cctv, thread horor, dunia mk, cerita seram, misteri, konspirasi halus, horror short, urban legend
+
+CHECKLIST UPLOAD:
+- Rasio final 9:16 (1080x1920) untuk Shorts; 16:9 untuk versi panjang.
+- Thumbnail: 1 wajah + 1 objek aneh, teks maks 3 kata.
+- End-screen: video episode sebelumnya + tombol subscribe, 20 detik terakhir.
+- Kategori: Film &amp; Animation · Bahasa: Indonesian · not-for-kids: Ya, ini untuk remaja/dewasa.</pre>
+
+          <h4>manifest.json (modul 05, contoh valid) <button class="btn mini" data-copytext="manifestJson" style="margin-left:8px">Salin</button></h4>
+<pre class="code" id="manifestJson">{
+  "project": "BDPS_EP009",
+  "channel": "DUNIA_MK",
+  "ratio": "9:16",
+  "target_duration_sec": 40,
+  "language": "id",
+  "episode": 9,
+  "engine": {
+    "tool": "ffmpeg",
+    "width": 1080,
+    "height": 1920,
+    "fps": 29,
+    "video_codec": "libx264 -pix_fmt yuv420p",
+    "audio_codec": "aac -ar 48000"
+  },
+  "voice": {
+    "tts": "gemini-3.0-flash-tts",
+    "persona": "Riko",
+    "files": "VO_01.mp3 sampai VO_14.mp3",
+    "gain_db": 0
+  },
+  "subtitle": "off (aturan DUNIA_MK: tanpa subtitle)",
+  "overlay_template": "modern_bottom",
+  "backsound": {
+    "source": "assets/bgm_lowdrone.mp3",
+    "loop": true,
+    "volume": 0.25,
+    "duck_under_voice": true
+  },
+  "endscreen": {
+    "effect": "bounce",
+    "duration_sec": 5,
+    "link": "https://www.youtube.com/@dunia_mk"
+  },
+  "host_insert": {
+    "file": "assets/host_intro.png",
+    "position": "right",
+    "width_pct": 35,
+    "coding": true
+  },
+  "segments": [
+    {
+      "i": 1,
+      "start": 0,
+      "dur": 20,
+      "end": 20,
+      "text": "HOOK: kalimat pertama naskah",
+      "visual": { "type": "clip", "file": "clips/BDPS_EP009-01.mp4" },
+      "vo": "VO_01.mp3",
+      "sub": false
+    },
+    {
+      "i": 2,
+      "start": 20,
+      "dur": 20,
+      "end": 40,
+      "text": "ESKALASI: beat 2 dan 3",
+      "visual": { "type": "none" },
+      "vo": "VO_02.mp3",
+      "sub": false
+    }
+  ],
+  "notes": "Satu segmen = 20 detik. Klip Flow ±10 detik, jadi satu segmen bisa diisi 2 klip. Kalau belum ada visual, type wajib ditulis none supaya render tidak gagal. Sesuaikan jumlah segmen dengan panjang VO di PC."
+}</pre>
+          <p class="note" style="margin-top:10px">Contoh ini <b>JSON valid</b> dan sudah meniru pola generator: segmen 20 detik, setiap segmen punya <code>visual</code> (kosong pun tetap ditulis <code>{"type":"none"}</code>), backsound 25%, end-card dengan efek, subtitle <b>off</b>. Ganti isi <code>segments</code> sesuai daftar adeganmu di atas, atau pakai blok FFmpeg yang otomatis mengikuti prefix proyek.</p>
+        </div>
+      </section>
+
+      <section class="card">
         <div class="cardHd"><h2>RAKIT KLIP · FFmpeg (siap copy)</h2><span class="tagline">jalankan di PC / Antigravity</span></div>
         <div class="cardBd">
           <p class="note" style="margin-bottom:9px">Generator video menghasilkan klip pendek ±10 detik. Blok di bawah sudah memakai <b>prefix proyekmu</b> — tinggal salin, sesuaikan nama folder, jalankan.</p>
@@ -528,10 +924,33 @@ del NAMA_FINAL.part01 NAMA_FINAL.part02</pre>
     <div class="pane" id="pane-account">
       <section class="card" id="acctCard">
         <div class="acctHead" id="acctHead"></div>
+
+        <div class="screen">
+          <div class="scrBar">
+            <span class="scrUrl" id="scrUrl">—</span>
+            <span class="scrActs">
+              <a class="btn sm primary" id="scrOpen" href="#" target="_blank" rel="noopener noreferrer">Buka di tab baru ↗</a>
+              <button class="btn sm ghost" id="scrEditBtn">Ubah URL</button>
+              <button class="btn sm ghost" id="scrTry">Coba tampil di sini</button>
+              <button class="btn sm ghost" id="scrReload">Muat ulang</button>
+              <button class="x" id="scrClose" aria-label="Tutup panel" title="Tutup panel">×</button>
+            </span>
+          </div>
+          <div class="scrEdit" id="scrEditRow" hidden>
+            <span class="fld">
+              <label class="fl" for="scrUrlInp">URL layanan ini (bukan rahasia, cuma alamat situs)</label>
+              <input class="inp" id="scrUrlInp" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://...">
+            </span>
+            <button class="btn sm primary" id="scrUrlSave">Simpan</button>
+            <button class="btn sm ghost" id="scrUrlReset">Kembali ke default</button>
+          </div>
+          <div class="frameHost" id="frameHost"></div>
+        </div>
+
         <div class="grid2" id="acctBody"></div>
         <div class="stageFoot">
-          <span class="note">Tombol “buka” hanya placeholder — halaman statis ini tidak bisa nyimpen login. Login sungguhan selalu dibuka di tab Chrome eksternal.</span>
-          <button class="btn mini primary" id="openChrome2">Salin daftar URL Chrome</button>
+          <span class="note">Panel kanan mencoba menampilkan situsnya. Google (Flow, AI Studio, Antigravity, YouTube) <b>menolak</b> ditampilkan di dalam halaman lain — itu kebijakan keamanan mereka, jadi otomatis muncul tombol <b>Buka di tab baru ↗</b>. Sekali login di Chrome, sesi tersimpan.</span>
+          <span class="openRow" id="openAllRow"></span>
         </div>
       </section>
     </div>
@@ -553,6 +972,28 @@ del NAMA_FINAL.part01 NAMA_FINAL.part02</pre>
 </footer>
 
 <!-- ============ MODALS ============ -->
+<!-- ---- MODAL: tambah layanan ---- -->
+<div class="modal" id="svcModal">
+  <div class="bg" data-close></div>
+  <div class="box">
+    <div class="hd"><h3>＋ Tambah layanan sendiri</h3><button class="x" data-close>×</button></div>
+    <div class="bd">
+      <div class="fieldGrid">
+        <span><label class="fl" for="svNama">Nama layanan</label><input class="inp" id="svNama" maxlength="48" placeholder="mis. Kling / Runway / NotebookLM" autocomplete="off"></span>
+        <span><label class="fl" for="svUrl">URL tools (alamat situs saja)</label><input class="inp" id="svUrl" type="url" inputmode="url" spellcheck="false" autocomplete="off" placeholder="https://..."></span>
+        <span><label class="fl" for="svSub">Catatan singkat</label><input class="inp" id="svSub" maxlength="80" placeholder="mis. generator klip tambahan" autocomplete="off"></span>
+        <span><label class="fl" for="svStage">Dipakai di tahap</label><select class="sel" id="svStage"><option value="1">01 Naskah</option><option value="2">02 Suara / VO</option><option value="3" selected>03 Visual / Aset</option><option value="4">04 Render</option><option value="5">05 Thumbnail / Judul</option></select></span>
+        <span><label class="fl" for="svAlias">Nama akun (ALIAS saja)</label><input class="inp" id="svAlias" maxlength="40" placeholder="mis. kling-cadangan" autocomplete="off"></span>
+      </div>
+      <div class="okBox" style="margin-top:12px">Yang disimpan cuma <b>nama, alias, dan alamat situs</b> — itunya di perangkat ini. Jangan tulis kata sandi, token, atau kode pemulihan di kolom mana pun.</div>
+      <div class="linkRow"><button class="btn sm primary" id="saveSvc">Tambahkan ke sidebar</button></div>
+      <div class="hr"></div>
+      <div class="kicker" style="font-size:10px;margin-bottom:7px">LAYANAN HASIL TAMBAHAN</div>
+      <div id="svcAddList"></div>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="secModal">
   <div class="bg" data-close></div>
   <div class="box">
@@ -562,9 +1003,9 @@ del NAMA_FINAL.part01 NAMA_FINAL.part02</pre>
         <li><b>Jangan taruh rahasia di GitHub Pages.</b> Kata sandi, kunci API, kode sesi, dan kode pemulihan tidak boleh ditulis di file HTML/JS repo publik — siapa pun bisa melihat sumber halaman.</li>
         <li><b>Pakai alias.</b> Nama akun di dashboard ini sengaja disamarkan (<code>flow-utama-01</code>, <code>aistudio-utama</code>, <code>antigravity-pc</code>), jadi halaman tetap aman kalau difoto atau dibagikan.</li>
         <li><b>localStorage bukan brankas.</b> Isinya nempel di browser perangkat itu; di perangkat bersama siapa pun yang buka browser yang sama bisa membacanya. Aman untuk kredit manual &amp; status, tidak untuk login.</li>
-        <li><b>Tanpa koneksi keluar.</b> Halaman ini tidak memanggil API layanan mana pun, tidak ada analitik, tidak ada pengiriman isianmu ke server. Semua cuma di perangkat.</li>
+        <li><b>Tanpa pengiriman data.</b> Halaman ini tidak memanggil API layanan, tidak ada analitik, tidak ada pengiriman isianmu ke server. Link keluar dan frame inline cuma jalan kalau <b>kamu</b> yang klik, dan isinya langsung dari situs tujuan.</li>
         <li><b>Foto Character Bible tidak diunggah.</b> Yang tersimpan cuma <b>nama file</b>. Pratinjau dibuat sementara di memori browser lewat <code>objectURL</code> dan hilang saat halaman ditutup. Simpan foto di folder HP-mu.</li>
-        <li><b>Login selalu di tab Chrome eksternal.</b> Halaman statis tidak bisa (dan tidak boleh) menyematkan sesi Flow / AI Studio / YouTube. Studio ini cuma pintas + catatan + generator prompt.</li>
+        <li><b>Login tetap di Chrome.</b> Panel kanan mencoba menampilkan situsnya, tapi Flow / AI Studio / Antigravity / YouTube mengirim header <code>X-Frame-Options</code> atau <code>frame-ancestors</code>, jadi browser menolak menampilkannya di dalam halaman ini. Karena itu tiap layanan otomatis dapat tombol <b>Buka … ↗</b> (tab baru). Halaman statis memang tidak akan pernah bisa jadi jendela login sungguhan — itu batas teknis + kebijakan keamanan Google, bukan bug.</li>
         <li><b>Kredit diisi manual.</b> Angka ditulis sendiri setelah cek di layanan, jadi tidak ada kunci koneksi yang dibutuhkan.</li>
         <li><b>Mau bersihkan?</b> Tombol <b>Hapus semua data lokal</b> di sidebar menghapus seluruh isian di perangkat ini. Kredensial asli taruh di password manager sungguhan.</li>
       </ol>
@@ -635,21 +1076,22 @@ OUTPUT
 <script>
 "use strict";
 /* =========================================================
-   KENKEN STUDIO  ·  v1 (PWA)
-   Daftar akun AI (alias) + papan alur DUNIA_MK + Studio (Character Bible & adegan)
+   KENKEN STUDIO  ·  v5 (PWA offline)
+   6 modul produksi DUNIA_MK + daftar akun AI (alias) + Studio (Character Bible, adegan, FFmpeg)
    Semua data di bawah = alias / contoh fiktif. Tidak ada rahasia login.
    Tidak ada permintaan jaringan keluar: tidak ada fetch ke API layanan,
    tidak ada analitik, tidak ada pengiriman isian pengguna ke mana pun.
    ========================================================= */
 var APP   = "Kenken Studio";
 var KEY   = "kenken-studio-v1";
-var SWVER = "kenken-studio-v1";
+var SWVER = "kenken-studio-v5";
 
 var SERVICES = [
   {
     id:"flow", mono:"FL", name:"Flow (Google Flow)", dot:"on",
     sub:"pabrik aset visual + klip ±10 detik", stage:3,
-    url:"https://labs.google/fx/tools/flow",
+    url:"https://flow.google.com/", embed:false, blocked:true,
+    links:[["Flow TV (inspirasi)",  "https://labs.google/fx/tools/flow"],["Google Labs",      "https://labs.google/"]],
     accounts:[
       {alias:"flow-utama-01", meta:"profil A · generate gambar adegan", cred:312},
       {alias:"flow-cadangan-02", meta:"profil B · hemat kuota", cred:96},
@@ -673,7 +1115,8 @@ var SERVICES = [
   {
     id:"aistudio", mono:"AI", name:"Google AI Studio", dot:"on",
     sub:"Gemini 3.0 Flash TTS · voice Riko", stage:2,
-    url:"https://aistudio.google.com/",
+    url:"https://aistudio.google.com/generate_speech", embed:false, blocked:true,
+    links:[["AI Studio (beranda)",  "https://aistudio.google.com/"],["Model / harga",        "https://aistudio.google.com/appmodel"]],
     accounts:[
       {alias:"aistudio-utama", meta:"Playground · gemini-3.0-flash-tts", cred:180},
       {alias:"aistudio-kedua", meta:"cadangan kalau rate limit", cred:40}
@@ -696,7 +1139,8 @@ var SERVICES = [
   {
     id:"antigravity", mono:"AG", name:"Antigravity", dot:"on",
     sub:"naskah + render FFmpeg", stage:4,
-    url:"",
+    url:"https://antigravity.google/", embed:false, blocked:true,
+    links:[["Download Antigravity", "https://antigravity.google/download/"],["Dokumentasi",          "https://antigravity.google/docs"]],
     accounts:[
       {alias:"antigravity-pc", meta:"mesin kerja · D:\\yt", cred:0},
       {alias:"antigravity-laptop", meta:"cadangan", cred:0}
@@ -717,7 +1161,8 @@ var SERVICES = [
   {
     id:"yt", mono:"YT", name:"YouTube Studio", dot:"low",
     sub:"kanal DUNIA_MK", stage:5,
-    url:"https://youtube.com/@dunia_mk",
+    url:"https://studio.youtube.com/", embed:false, blocked:true,
+    links:[["Kanal publik @dunia_mk","https://www.youtube.com/@dunia_mk"],["YouTube Studio",       "https://studio.youtube.com/"]],
     accounts:[
       {alias:"dunia-mk", meta:"kanal horor · @dunia_mk", cred:0}
     ],
@@ -917,6 +1362,7 @@ function nid(){ return "x" + (UID++) + Date.now().toString(36).slice(-3); }
 /* ---------- state ---------- */
 var state = {
   sel:"flow", tab:"pipeline", stage:1, cred:{}, chk:[], proj:{},
+  svcUrl:{}, svcAdd:[], embed:{}, panelOff:false,
   studio:{ project:{judul:"", prefix:"BDPS", rasio:"16:9", durasi:"40", bahasa:"Indonesia", episode:9},
            cast:[], scenes:[] }
 };
@@ -960,7 +1406,11 @@ if(saved){
   if(Array.isArray(saved.chk) && saved.chk.length===CHECK.length) state.chk = saved.chk;
   if(saved.proj) state.proj = Object.assign(state.proj, saved.proj);
   if(saved.stage) state.stage = saved.stage;
-  if(saved.sel && SERVICES.some(function(s){return s.id===saved.sel;})) state.sel = saved.sel;
+  if(saved.svcUrl && typeof saved.svcUrl === "object") state.svcUrl = saved.svcUrl;
+  if(saved.embed && typeof saved.embed === "object") state.embed = saved.embed;
+  state.svcAdd = normalizeSvcAdd(saved.svcAdd);
+  state.svcAdd.forEach(function(sv){ sv.accounts.forEach(function(a,i){ if(state.cred[sv.id+i]===undefined) state.cred[sv.id+i] = 0; }); });
+  if(saved.sel && allSvc().some(function(s){return s.id===saved.sel;})) state.sel = saved.sel;
   state.studio = normalizeStudio(saved.studio);
 } else {
   state.studio = normalizeStudio(null);
@@ -988,7 +1438,8 @@ function studioPayload(){
   };
 }
 function save(){
-  var payload = {cred:state.cred, chk:state.chk, proj:state.proj, stage:state.stage, sel:state.sel, studio:studioPayload()};
+  var payload = {cred:state.cred, chk:state.chk, proj:state.proj, stage:state.stage, sel:state.sel,
+                 svcUrl:state.svcUrl, svcAdd:state.svcAdd, embed:state.embed, studio:studioPayload()};
   try{ localStorage.setItem(KEY, JSON.stringify(payload)); }
   catch(e){ toast("Penyimpanan penuh — sebagian data tidak tersimpan"); }
 }
@@ -1022,33 +1473,82 @@ function prefix(){
 function pad2(n){ n = Math.max(0, parseInt(n,10)||0); return n<10 ? "0"+String(n) : String(n); }
 function sceneCode(sc){ return prefix()+"_EP"+pad2(sc.ep)+"_P"+pad2(sc.p)+"_S"+pad2(sc.s); }
 
+/* ---------- daftar layanan (bawaan + tambahan) ---------- */
+function allSvc(){ return SERVICES.concat(state.svcAdd || []); }
+function svcById(id){ var a = allSvc(); for(var i=0;i<a.length;i++){ if(a[i].id===id) return a[i]; } return null; }
+function curSvc(){ return svcById(state.sel) || allSvc()[0]; }
+function urlOf(sv){
+  var o = state.svcUrl && state.svcUrl[sv.id];
+  var u = (o !== undefined && o !== null) ? String(o) : String(sv.url || "");
+  return u.trim();
+}
+function safeUrl(u){
+  u = String(u||"").trim();
+  if(!u) return "";
+  if(/^https:\/\//i.test(u)) return u;
+  if(/^[a-z][a-z0-9+.-]*:/i.test(u)) return "";        /* javascript:, file:, data: → tolak */
+  return "https://" + u;
+}
+function stageName(sv){ var st = STAGES[(sv.stage||1)-1]; return st ? st.name : "—"; }
+function normalizeSvcAdd(o){
+  if(!Array.isArray(o)) return [];
+  var out = [];
+  o.forEach(function(x){
+    if(!x || typeof x !== "object") return;
+    var nm = String(x.name || "").slice(0,48).trim(); if(!nm) return;
+    out.push({
+      id: String(x.id || ("c"+Date.now().toString(36)+out.length)).slice(0,24),
+      mono: String(x.mono || nm.slice(0,2)).slice(0,2).toUpperCase(),
+      name: nm,
+      sub: String(x.sub || "layanan tambahan").slice(0,80),
+      stage: Math.min(5, Math.max(1, parseInt(x.stage,10)||3)),
+      url: safeUrl(x.url).slice(0,300),
+      embed: x.embed === true,
+      dot: "on",
+      accounts: Array.isArray(x.accounts) && x.accounts.length ? x.accounts.slice(0,8).map(function(a){
+        return {alias:String((a&&a.alias)||"akun-1").slice(0,40), meta:String((a&&a.meta)||"").slice(0,80), cred:0};
+      }) : [{alias:(nm.toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,22)||"layanan")+"-01", meta:"catatan pribadi", cred:0}],
+      blocks: [], notes: [String(x.note || "Ditambahkan sendiri di Kenken Studio. Kalau situsnya menolak tampil di panel, pakai tombol Buka di tab baru.").slice(0,300)]
+    });
+  });
+  return out;
+}
+
 /* ---------- sidebar akun ---------- */
 function renderSidebar(){
   var h = "";
-  SERVICES.forEach(function(s){
+  allSvc().forEach(function(s){
     var on = s.id===state.sel ? " on":"";
-    h += '<button class="svcItem'+on+'" data-svc="'+s.id+'">'
-       +   '<span class="mono">'+s.mono+'</span>'
-       +   '<span><span class="svcName">'+esc(s.name)+'</span><span class="svcSub">'+esc(s.sub)+'</span></span>'
-       +   '<span class="dot '+s.dot+'" title="status tercatat"></span>'
-       + '</button>';
+    var u  = safeUrl(urlOf(s));
+    h += '<div class="svcItem'+on+'" data-pick="'+esc(s.id)+'" role="button" tabindex="0" title="Klik: tampilkan '+esc(s.name)+' di panel kanan">'
+       +   '<span class="mono">'+esc((s.mono||"??").toUpperCase())+'</span>'
+       +   '<span class="svcMid"><span class="svcName2">'+esc(s.name)+'</span></span>'
+       +   '<span class="svcRight"><span class="dot '+s.dot+'" title="status tercatat"></span>'
+       +     (u ? '<a class="svcExt" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer" title="Buka '+esc(s.name)+' di tab baru">↗</a>' : '')
+       +   '</span>'
+       + '</div>';
     if(s.id===state.sel){
       h += '<div class="sub">';
       s.accounts.forEach(function(a,i){
         var c = Number(state.cred[s.id+i])||0;
-        h += '<div class="subRow'+(c===0?" zero":"")+'">'
-           +   '<span><span class="subAlias">'+esc(a.alias)+'</span><span class="subMeta">'+esc(a.meta)+'</span></span>'
+        h += '<div class="subRow'+(c===0?" zero":"")+'" data-pick="'+esc(s.id)+'" role="button" tabindex="0" title="Klik: tampilkan '+esc(s.name)+' di panel kanan">'
+           +   '<span><span class="subAlias">'+esc(a.alias)+' ↗</span><span class="subMeta">'+esc(a.meta)+'</span></span>'
            +   '<span><input class="cred" type="number" min="0" value="'+c+'" data-cred="'+s.id+i+'" aria-label="kredit manual '+esc(a.alias)+'"><span class="unit">kredit manual</span></span>'
            +   '<span class="badge '+(c>=200?"b4":(c>=100?"b2":"b1"))+' right">'+(c===0?"habis":(c>=200?"aman":"cek"))+'</span>'
            + '</div>';
       });
-      h += '<div class="note">layanan ini dipakai di <b>tahap '+s.stage+' · '+esc(STAGES[s.stage-1].name)+'</b></div></div>';
+      h += '<div class="note">tahap '+s.stage+' · '+esc(stageName(s))+'</div></div>';
     }
   });
+  h += '<button class="btn sm ghost svcAdd" data-open="svcModal">+ Tambah layanan sendiri</button>';
   $("svcList").innerHTML = h;
   var tot = 0;
-  SERVICES.forEach(function(s){ s.accounts.forEach(function(a,i){ tot += Number(state.cred[s.id+i])||0; }); });
+  allSvc().forEach(function(s){ s.accounts.forEach(function(a,i){ tot += Number(state.cred[s.id+i])||0; }); });
   $("credTotal").textContent = tot.toLocaleString("id-ID");
+  var q = $("quickOpen");
+  if(q) q.innerHTML = allSvc().filter(function(s){ return safeUrl(urlOf(s)); }).map(function(s){
+    return '<a href="'+esc(safeUrl(urlOf(s)))+'" target="_blank" rel="noopener noreferrer">'+esc(s.name)+' ↗</a>';
+  }).join("");
 }
 
 function renderSideStatus(){
@@ -1070,7 +1570,7 @@ function renderSideStatus(){
 var swReg = null;
 function renderPwa(){
   var full = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
-  var h = '<div><dt>Cached</dt><dd><b>'+SWVER+'</b><div class="note">aset disimpan di cache perangkat, bukan di server</div></dd></div>';
+  var h = '<div><dt>Cached</dt><dd><b>'+SWVER+'</b><div class="note">aset disimpan di cache perangkat, bukan di server</div></div></div>';
   if(!("serviceWorker" in navigator)){
     h += '<div><dt>Service worker</dt><dd>diblokir browser — pakai mode biasa, tetap offline kalau file disimpan lokal</dd></div>';
   } else if(swReg){
@@ -1146,9 +1646,17 @@ function renderStage(){
   if(s.rule) h += '<div class="blk"><h4>Catatan penting</h4><ul class="li">'+s.rule.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul></div>';
   if(s.prompt) h += '<div class="blk"><h4>Shortcut</h4><div class="chips"><button class="btn sm" data-open="promptModal">Buka template Prompt.txt</button><button class="btn sm" data-tab="studio">Buka blok FFmpeg assembly</button></div></div>';
 
-  var related = SERVICES.filter(function(sv){ return sv.stage===s.n; });
-  if(related.length) h += '<div class="blk"><h4>Akun dipakai di sini</h4><ul class="li">'
-      + related.map(function(sv){ return "<li><b>"+esc(sv.name)+"</b> — "+esc(sv.sub)+"</li>"; }).join("") + '</ul></div>';
+  var related = allSvc().filter(function(sv){ return sv.stage===s.n; });
+  if(related.length){
+    h += '<div class="blk" style="grid-column:1/-1"><h4>Akun + launcher di tahap ini</h4><ul class="li">'
+      + related.map(function(sv){
+          var u = safeUrl(urlOf(sv));
+          return "<li><b>"+esc(sv.name)+"</b> — "+esc(sv.sub)
+               + (u ? ' <a class="btn sm" style="margin-left:6px" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">Buka ↗</a>'
+                    : ' <span class="badge b1">tanpa URL</span>')
+               + ' <button class="svcPick" style="margin-left:4px" data-svc="'+esc(sv.id)+'">catatan</button></li>';
+        }).join("") + '</ul></div>';
+  }
 
   $("dBody").innerHTML = h;
   renderStages(); renderSideStatus(); save();
@@ -1156,11 +1664,13 @@ function renderStage(){
 
 /* ---------- account pane ---------- */
 function renderAccount(){
-  var s = SERVICES.filter(function(x){return x.id===state.sel;})[0] || SERVICES[0];
+  var s = curSvc(); if(!s) return;
+  var u = safeUrl(urlOf(s));
   $("acctHead").innerHTML =
-      '<span class="mono">'+s.mono+'</span>'
-    + '<div><h3>'+esc(s.name)+'</h3><div class="sub2">'+esc(s.sub)+' · dipakai di tahap '+s.stage+' ('+esc(STAGES[s.stage-1].name)+')</div></div>'
-    + (s.url ? '<button class="btn sm" data-copyurl="'+esc(s.url)+'">Salin URL: '+esc(s.url)+'</button>' : '<span class="badge b1">aplikasi desktop</span>');
+      '<span class="mono">'+esc((s.mono||"??").toUpperCase())+'</span>'
+    + '<div><h3>'+esc(s.name)+'</h3><div class="sub2">'+esc(s.sub)+' · tahap '+s.stage+' ('+esc(stageName(s))+')</div></div>'
+    + (u ? '<a class="btn sm primary" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">Buka '+esc(s.name)+' ↗</a>'
+         : '<span class="badge b1">tanpa URL · isi lewat Ubah URL</span>');
 
   var h = s.accounts.map(function(a,i){
     var c = Number(state.cred[s.id+i])||0;
@@ -1175,8 +1685,142 @@ function renderAccount(){
   h += '<div class="blk" style="grid-column:1/-1"><h4>Yang TIDAK ada di halaman ini</h4><ul class="li">'
      + '<li>Rahasia login (kata sandi, kunci API, kode sesi, kode pemulihan) — memang sengaja tidak disimpan.</li>'
      + '<li>Angka kredit realtime — diisi manual, bukan dari koneksi API.</li>'
-     + '<li>Halaman login tertanam — login dibuka di tab Chrome eksternal.</li></ul></div>';
+     + '<li>Kotak login sungguhan — panel kanan cuma jendela; sesi asli tetap di tab Chrome.</li></ul></div>';
   $("acctBody").innerHTML = h;
+  renderScreen();
+}
+
+function renderScreen(){
+  var s = curSvc(); if(!s) return;
+  var u = safeUrl(urlOf(s));
+  var host = $("frameHost"); if(!host) return;
+  clearTimeout(tryTimer);
+  stopFrame();
+  syncTopH();
+  if(state.panelOff){
+    host.innerHTML = '<div class="fb"><div class="fbMono">'+esc((s.mono||"??").toUpperCase())+'</div>'
+      + '<h4>Panel '+esc(s.name)+' ditutup</h4>'
+      + '<p class="why">Isinya dibersihkan (frame dihentikan). Pilih layanan di kiri, atau buka panel ini lagi.</p>'
+      + '<button class="btn big primary" id="scrShow">Tampilkan panel '+esc(s.name)+' lagi</button></div>';
+    return;
+  }
+  var open = $("scrOpen"), inp = $("scrUrlInp");
+  if(inp) inp.value = urlOf(s);
+  if($("scrUrl")) $("scrUrl").textContent = u || "belum ada URL — klik “Ubah URL”";
+  if(open){
+    if(u){ open.href = u; open.style.display = ""; }
+    else { open.href = "#"; open.style.display = "none"; }
+  }
+  if($("openAllRow")){
+    $("openAllRow").innerHTML = (s.links||[]).filter(function(l){ return safeUrl(l[1]); }).map(function(l){
+      return '<a href="'+esc(safeUrl(l[1]))+'" target="_blank" rel="noopener noreferrer">'+esc(l[0])+' ↗</a>';
+    }).join("");
+  }
+
+  if(!u){
+    host.innerHTML = '<div class="fb"><div class="fbMono">'+esc((s.mono||"??").toUpperCase())+'</div>'
+      + '<h4>'+esc(s.name)+' belum punya alamat situs</h4>'
+      + '<p class="why">Klik <b>Ubah URL</b> di atas, tempel alamat tools-nya (contoh <code>https://...</code>). '
+      + 'URL biasa, bukan kata sandi — jadi aman disimpan di perangkat.</p></div>';
+    return;
+  }
+
+  var mode = state.embed[s.id] || "auto";             /* auto | off | blocked | push */
+  if(s.blocked && mode !== "push" && !(location.hash.indexOf("force=1")>=0)){
+    host.innerHTML = fallbackCard(s, u, "blocked");
+    return;
+  }
+  if(mode === "off" || mode === "blocked"){
+    host.innerHTML = fallbackCard(s, u, mode);
+    bindPanelButtons();
+    return;
+  }
+  tryInline(s, u, host);
+  bindPanelButtons();
+}
+
+function syncTopH(){
+  var t = document.querySelector(".top"); if(!t) return;
+  var h = Math.round(t.getBoundingClientRect().height) + 2;
+  document.documentElement.style.setProperty("--topH", h + "px");
+}
+window.addEventListener("resize", syncTopH);
+if(window.ResizeObserver){ try{ new ResizeObserver(syncTopH).observe(document.querySelector(".top")); }catch(e){} }
+function bindPanelButtons(){
+  ["scrClose","scrClose2","scrShow","scrReload","scrTry","scrTryF","scrStop","scrEditBtn"].forEach(function(id){
+    var el = $(id);
+    if(el && el._ks !== 1){ el._ks = 1;
+      el.addEventListener("click", function(ev){ ev.stopPropagation(); ev.preventDefault(); runBtn(id); }, true);
+    }
+  });
+}
+function stopFrame(){
+  var f = $("svcFrame");
+  if(f){ try{ f.onload=null; f.onerror=null; f.setAttribute("src","about:blank"); f.removeAttribute("src"); }catch(e){} if(f.parentNode) f.parentNode.removeChild(f); }
+  var l = $("frLoad"); if(l && l.parentNode) l.parentNode.removeChild(l);
+  var w = document.querySelector(".frWrap"); if(w && w.parentNode) w.parentNode.removeChild(w);
+}
+function fallbackCard(s,u,mode){
+  var why = mode==="blocked"
+    ? '<b>'+esc(s.name)+'</b> menolak ditampilkan di dalam halaman lain (header keamanan <code>X-Frame-Options: '+esc(s.name==="Google AI Studio"?"DENY":"SAMEORIGIN")+'</code>). <b>Ini bukan error dan bukan bug</b> — klik tombol di bawah, '+esc(s.name)+' langsung terbuka beneran di tab Chrome.'
+    : mode==="off"
+      ? 'Panel ini lagi mode <b>buka tab</b>. Sekali klik, '+esc(s.name)+' kebuka di tab Chrome dan kamu bisa langsung login / pakai.'
+      : '<b>'+esc(s.name)+'</b> sudah dicoba tampil di panel dan gagal load. Pakai tombol ini untuk buka sungguhan di tab Chrome.';
+  return '<div class="fb"><div class="fbMono">'+esc((s.mono||"??").toUpperCase())+'</div>'
+       + '<h4>Layar '+esc(s.name)+'</h4><p class="why">'+why+'</p>'
+       + '<a class="btn big primary" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">Buka '+esc(s.name)+' ↗</a>'
+       + '<div class="fbAlt">' + (s.links||[]).filter(function(l){ return safeUrl(l[1]); }).map(function(l){
+           return '<a href="'+esc(safeUrl(l[1]))+'" target="_blank" rel="noopener noreferrer">'+esc(l[0])+' ↗</a>';
+         }).join("") + '</div>'
+       + '<div class="fbAlt"><button class="btn sm ghost" id="scrTryF">'+(mode==="push"?"Coba ulang inline":"Coba paksa tampil di sini")+'</button>'
+       +   '<a class="btn sm ghost" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">Tab baru ↗</a></div>'
+       + '<p class="fbNote">Sekali kamu login di Chrome, sesi tersimpan di browser — klik berikutnya langsung masuk. '
+       + 'Kalau ingin benar-benar kelihatan di panel ini, aku bisa buka sesi browser sungguhan (bukan PWA statis).</p></div>';
+}
+
+var tryTimer = null;
+function tryInline(s,u,host){
+  host.innerHTML = '<div class="frWrap"><iframe id="svcFrame" src="'+esc(u)+'" title="Layar '+esc(s.name)+'" '
+      + 'referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" '
+      + 'allow="clipboard-read; clipboard-write; fullscreen; autoplay"></iframe>'
+      + '<button class="frX" id="scrClose2" aria-label="Tutup panel" title="Tutup panel (frame dihentikan)">\u00d7</button>'
+      + '<div class="frLoad" id="frLoad"><span class="sp"></span><span id="frLoadTxt">mencoba menampilkan '+esc(s.name)+'…</span></div></div>'
+      + '<div class="frHint">Panel = jendela ke '+esc(u)+'. Kalau situs menolak, otomatis diganti tombol buka. '
+      + '<button class="svcPick" id="scrStop">Mode tab saja</button></div>';
+  var f = $("svcFrame"), box = $("frLoad"), txt = $("frLoadTxt"), done = false;
+  function off(){ if(box && box.parentNode) box.parentNode.removeChild(box); }
+  function blocked(){
+    if(done) return; done = true;
+    state.embed[s.id] = "blocked"; save();
+    if(state.sel === s.id) renderScreen();
+    toast(s.name + " menolak tampil di panel (keamanan situs) — sudah dikasih tombol buka");
+  }
+  function loaded(){                       /* situs mengizinkan frame: hilangkan indikator */
+    if(done) return; done = true; off();
+    var hint = document.querySelector(".frHint");
+    if(hint) hint.insertAdjacentHTML("beforeend",
+      '<span style="display:block;margin-top:5px;color:#cfe8d9">Frame ter-load. Kalau isinya kosong/halaman login, lebih enak pakai <a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">tab baru ↗</a>.</span>');
+  }
+  if(f){
+    f.addEventListener("load", function(){
+      var empty = false, opaque = false;
+      try{ var d = f.contentDocument;
+        if(!d) opaque = true;
+        else if(!d.body || d.body.childElementCount===0) empty = true;
+      }catch(e){ opaque = true; }
+      if(empty){ setTimeout(blocked, 200); return; }
+      /* opaque = cross-origin yang mungkin beneran tampil (mis. player) ATAU halaman kosong karena blok;
+         biarkan 5 detik — kalau user lapor kosong, tombol "Mode tab saja" / auto-timeout tetap ada */
+      if(opaque){
+        if(s.blocked){ setTimeout(blocked, 800); return; }   /* dikenal ditolak: frame opaque = hampir pasti blank */
+        setTimeout(function(){ if(!done){ done = true; off(); } }, 1600); return;
+      }
+      setTimeout(function(){ if(!done) loaded(); }, 250);
+    });
+    f.addEventListener("error", blocked);
+  }
+  /* fallback timeout 4,5 detik untuk penolakan yang tidak memicu event */
+  tryTimer = setTimeout(blocked, 5000);
 }
 
 /* ---------- checklist ---------- */
@@ -1434,12 +2078,14 @@ function stageSummary(n){
 function summaryText(){
   var L = [];
   L.push("KENKEN STUDIO — RINGKASAN ALUR DUNIA_MK");
-  L.push("Diambil dari Kenken Studio v1 · semua nama akun = alias, kredit = isian manual, tanpa rahasia login.");
+  L.push("Diambil dari Kenken Studio · semua nama akun = alias, kredit = isian manual, tanpa rahasia login.");
+  L.push("6 MODUL: 01 Naskah (Antigravity) · 02 VO (AI Studio TTS, Riko) · 03 Visual (Flow, klip ±10s) · 04 Overlay (.ass, tanpa subtitle) · 05 Render (manifest.json + FFmpeg, jalan di PC) · 06 Metadata (YouTube Studio).");
   L.push("==================================================");
   L.push("");
   L.push("A. DAFTAR AKUN (ALIAS)");
-  SERVICES.forEach(function(sv){
-    L.push("- " + sv.name + " → " + sv.sub + " [pakai di tahap " + sv.stage + "]");
+  allSvc().forEach(function(sv){
+    var u = safeUrl(urlOf(sv));
+    L.push("- " + sv.name + " → " + sv.sub + " [pakai di tahap " + sv.stage + "]" + (u ? " → " + u : ""));
     sv.accounts.forEach(function(a,i){
       L.push("    • " + a.alias + " — " + a.meta + " — kredit manual: " + (Number(state.cred[sv.id+i])||0));
     });
@@ -1475,7 +2121,7 @@ function summaryText(){
 
 /* ---------- tab & deep link ---------- */
 function setTab(id, silent){
-  if(!["pipeline","studio","account","checklist"].some(function(x){ return x===id; })) id = "pipeline";
+  if (!["pipeline","studio","account","checklist"].some(function(x){ return x===id; })) id = "pipeline";
   state.tab = id;
   Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(b){ b.classList.toggle("on", b.getAttribute("data-tab")===id); });
   Array.prototype.forEach.call(document.querySelectorAll(".pane"), function(p){ p.classList.toggle("on", p.id==="pane-"+id); });
@@ -1495,7 +2141,7 @@ function readHash(){
 }
 function applyHash(){
   var h = readHash();
-  if(h.svc && SERVICES.some(function(s){ return s.id===h.svc; })) state.sel = h.svc;
+  if(h.svc && svcById(h.svc)) state.sel = h.svc;
   if(h.stage){ var n = parseInt(h.stage,10); if(n>=1 && n<=5) state.stage = n; }
   var t = h.tab || (h.cast || h.scene ? "studio" : null);
   setTab(t || state.tab, true);
@@ -1508,38 +2154,80 @@ function renderAll(){
   renderPwa(); renderSideStatus();
 }
 
-/* ---------- events ---------- */
-document.addEventListener("click", function(e){
-  var b = e.target.closest ? e.target.closest("[data-svc],[data-tab],[data-stage],[data-open],[data-close],[data-copytext],[data-copyurl],#copyAll,#copyStage,#copyPrompt,#prevStage,#nextStage,#openChrome,#openChrome2,#resetCred,#clearChk,#copyChk,#saveProj,#copyProj,#addChar,#copyAllBrief,#resetCast,#addScene,#copyAllScenes,#resetScenes,#wipeData,#chkUpdate,#installBtn,[data-brief],[data-chardel],[data-scenecopy],[data-scdel],[data-scu],[data-scd]") : null;
-  if(!b) return;
-  var d = b.dataset;
-  if(d.svc){ state.sel = d.svc; setTab("account", true); renderSidebar(); renderAccount(); save(); syncHash(); return; }
-  if(d.tab){ setTab(d.tab); if(d.stage) state.stage = parseInt(d.stage,10); renderStage(); return; }
-  if(d.stage){ state.stage = parseInt(d.stage,10); renderStage(); syncHash(); return; }
-  if(d.open){ openModal(d.open); return; }
-  if(d.close){ closeModals(); return; }
-  if(d.copytext){ var src=$(d.copytext); if(src) copy(src.textContent, "Tersalin"); return; }
-  if(d.copyurl){ copy(d.copyurl, "URL disalin — buka di tab Chrome"); return; }
-  if(d.brief!==undefined){ copy(briefFor(+d.brief), "BRIEFING 0 " + (state.studio.cast[+d.brief] ? state.studio.cast[+d.brief].nama : "") + " tersalin"); return; }
-  if(d.chardel!==undefined){
-    if(!window.confirm("Hapus tokoh ini dari Character Bible? (catatan saja, file foto di HP-mu tidak ikut terhapus)")) return;
-    state.studio.cast.splice(+d.chardel,1); renderCast(); renderScenes(); save(); renderSideStatus(); toast("Tokoh dihapus"); return;
-  }
-  if(d.scenecopy!==undefined){ copy(scenePrompt(+d.scenecopy), "Prompt adegan tersalin"); return; }
-  if(d.scdel!==undefined){ state.studio.scenes.splice(+d.scdel,1); renderScenes(); save(); toast("Adegan dihapus"); return; }
-  if(d.scu!==undefined){ var i=+d.scu; if(i>0){ var a=state.studio.scenes; a.splice(i-1,0,a.splice(i,1)[0]); renderScenes(); save(); } return; }
-  if(d.scd!==undefined){ var j=+d.scd, arr=state.studio.scenes; if(j<arr.length-1){ arr.splice(j+1,0,arr.splice(j,1)[0]); renderScenes(); save(); } return; }
-
-  switch(b.id){
+function runBtn(id){
+  switch(id){
     case "copyAll": copy(summaryText(), "Ringkasan alur + studio tersalin"); break;
     case "copyStage": copy(stageSummary(state.stage), "Tahap " + state.stage + " tersalin"); break;
     case "prevStage": if(state.stage>1){ state.stage--; renderStage(); syncHash(); } break;
     case "nextStage": if(state.stage<5){ state.stage++; renderStage(); syncHash(); } break;
-    case "openChrome": case "openChrome2":
-      copy(SERVICES.filter(function(s){return s.url;}).map(function(s){ return s.name + ": " + s.url; }).join("\n"), "Daftar URL disalin — tempel / buka di tab Chrome");
+    case "scrClose": {
+      stopFrame(); clearTimeout(tryTimer);
+      state.panelOff = true; renderScreen(); save();
+      toast("Panel ditutup — frame dihentikan");
       break;
+    }
+    case "scrClose2":
+      stopFrame(); clearTimeout(tryTimer); state.panelOff = true; renderScreen(); save();
+      toast("Panel ditutup — frame dihentikan"); break;
+    case "scrShow": case "scrReload": {
+      state.panelOff = false; renderScreen(); save();
+      break;
+    }
+    case "scrEditBtn": {
+      var row = $("scrEditRow"); if(!row) break;
+      row.hidden = !row.hidden;
+      if(!row.hidden && $("scrUrlInp")) $("scrUrlInp").focus();
+      break;
+    }
+    case "scrUrlSave": {
+      var rawV = ($("scrUrlInp")||{}).value || "";
+      var v = safeUrl(rawV);
+      if(!v){ toast("URL tidak valid — harus http/https, tanpa spasi"); break; }
+      state.svcUrl[state.sel] = v;
+      renderSidebar(); renderAccount(); save();
+      toast("URL tersimpan di perangkat → " + v);
+      break;
+    }
+    case "scrUrlReset": {
+      delete state.svcUrl[state.sel];
+      renderSidebar(); renderAccount(); save();
+      toast("URL kembali ke bawaan");
+      break;
+    }
+    case "scrTry": case "scrTryF": {
+      state.embed[state.sel] = curSvc().blocked ? "push" : "auto";
+      renderScreen(); save();
+      toast("Mencoba menampilkan " + curSvc().name + " di panel… (kalau ditolak, balik ke tombol otomatis)");
+      break;
+    }
+    case "scrStop": {
+      state.embed[state.sel] = "off"; renderScreen(); save(); toast("Mode tab saja (tanpa percobaan frame)");
+      break;
+    }
+    case "saveSvc": {
+      var nm = (($("svNama")||{}).value||"").trim();
+      var uu = safeUrl((($("svUrl")||{}).value||"").trim());
+      if(!nm){ toast("Isi nama layanan dulu"); break; }
+      if(!uu){ toast("Isi URL-nya dulu (https://...)"); break; }
+      var alias = (($("svAlias")||{}).value||"").trim() || (nm.toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,22) || "layanan") + "-01";
+      var idf = "c" + Date.now().toString(36);
+      state.svcAdd.push({
+        id: idf, mono: nm.slice(0,2).toUpperCase(), name: nm.slice(0,48),
+        sub: (($("svSub")||{}).value||"").trim().slice(0,80) || "layanan tambahan",
+        stage: parseInt((($("svStage")||{}).value||"3"),10), url: uu, embed: false, dot: "on",
+        accounts: [{alias: alias.slice(0,40), meta: "ditambahkan manual · alias saja", cred: 0}],
+        blocks: [], notes: ["Layanan tambahan dari kamu sendiri. Kalau panel kanan kosong, berarti situs menolak di-embed — pakai tombol Buka di tab baru."]
+      });
+      state.cred[idf+"0"] = 0;
+      state.sel = idf;
+      $("svNama").value=""; $("svUrl").value=""; $("svSub").value=""; $("svAlias").value="";
+      renderSvcList(); renderSidebar(); renderAccount(); renderSideStatus(); save();
+      closeModals(); setTab("account", true);   /* dulu modal tetap terbuka jadi terasa "tombol mati" */
+      toast(nm + " ditambahkan ke sidebar");
+      break;
+    }
     case "resetCred":
-      SERVICES.forEach(function(s){ s.accounts.forEach(function(a,i){ state.cred[s.id+i]=a.cred; }); });
+      allSvc().forEach(function(s){ s.accounts.forEach(function(a,i){ state.cred[s.id+i]=(a.cred||0); }); });
       renderSidebar(); renderAccount(); renderSideStatus(); save(); toast("Kredit kembali ke contoh");
       break;
     case "clearChk": state.chk = CHECK.map(function(){ return false; }); renderCheck(); save(); toast("Checklist dikosongkan"); break;
@@ -1584,6 +2272,55 @@ document.addEventListener("click", function(e){
       else openModal("installModal");
       break;
   }
+}
+
+/* ---------- events ---------- */
+document.addEventListener("keydown", function(e){
+  if(e.key!=="Enter" && e.key!==" ") return;
+  var el = e.target && e.target.closest ? e.target.closest("[data-pick]") : null;
+  if(!el) return;
+  e.preventDefault();
+  el.dispatchEvent(new MouseEvent("click",{bubbles:true}));
+});
+document.addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest("[data-pick],[data-svc],[data-svcdel],[data-tab],[data-stage],[data-open],[data-close],[data-copytext],#copyAll,#copyStage,#copyPrompt,#prevStage,#nextStage,#resetCred,#clearChk,#copyChk,#saveProj,#copyProj,#addChar,#copyAllBrief,#resetCast,#addScene,#copyAllScenes,#resetScenes,#wipeData,#chkUpdate,#installBtn,#scrEditBtn,#scrUrlSave,#scrUrlReset,#scrTry,#scrReload,#scrStop,#scrClose,#scrClose2,#scrTryF,#scrShow,#saveSvc,[data-brief],[data-chardel],[data-scenecopy],[data-scdel],[data-scu],[data-scd]") : null;
+  if(!b) return;
+  var d = b.dataset;
+  if(d.svc){ state.sel = d.svc; state.panelOff = false; setTab("account", true); renderSidebar(); renderAccount(); save(); syncHash(); return; }
+  if(d.pick){
+    if(e.target.closest && e.target.closest("a.svcExt")) return;
+    state.sel = d.pick; state.embed[d.pick] = "auto"; state.panelOff = false;
+    setTab("account", true); renderSidebar(); renderAccount(); save(); syncHash();
+    if(!safeUrl(urlOf(curSvc()))) toast(curSvc().name + " belum punya URL — klik Ubah URL");
+    return;
+  }
+  if(d.svc!==undefined) return;
+  if(d.tab){ setTab(d.tab); if(d.stage) state.stage = parseInt(d.stage,10); renderStage(); return; }
+  if(d.stage){ state.stage = parseInt(d.stage,10); renderStage(); syncHash(); return; }
+  if(d.open){ openModal(d.open); return; }
+  if(d.close !== undefined){ closeModals(); return; }   /* data-close tidak punya nilai => "" => kalau dicek truthy, close jadi MATI */
+  if(d.copytext){ var src=$(d.copytext); if(src) copy(src.textContent, "Tersalin"); return; }
+  if(d.svcdel !== undefined){
+    var gone = d.svcdel;
+    if(!window.confirm("Hapus layanan ini dari daftar? (catatan kreditnya ikut hilang, file foto/akun aslimu tidak tersentuh)")) return;
+    state.svcAdd = state.svcAdd.filter(function(x){ return x.id !== gone; });
+    if(state.svcUrl) delete state.svcUrl[gone];
+    if(state.embed) delete state.embed[gone];
+    if(state.sel === gone) state.sel = "flow";
+    renderSvcList(); renderSidebar(); renderAccount(); renderSideStatus(); save();
+    toast("Layanan dihapus"); return;
+  }
+  if(d.brief!==undefined){ copy(briefFor(+d.brief), "BRIEFING 0 " + (state.studio.cast[+d.brief] ? state.studio.cast[+d.brief].nama : "") + " tersalin"); return; }
+  if(d.chardel!==undefined){
+    if(!window.confirm("Hapus tokoh ini dari Character Bible? (catatan saja, file foto di HP-mu tidak ikut terhapus)")) return;
+    state.studio.cast.splice(+d.chardel,1); renderCast(); renderScenes(); save(); renderSideStatus(); toast("Tokoh dihapus"); return;
+  }
+  if(d.scenecopy!==undefined){ copy(scenePrompt(+d.scenecopy), "Prompt adegan tersalin"); return; }
+  if(d.scdel!==undefined){ state.studio.scenes.splice(+d.scdel,1); renderScenes(); save(); toast("Adegan dihapus"); return; }
+  if(d.scu!==undefined){ var i=+d.scu; if(i>0){ var a=state.studio.scenes; a.splice(i-1,0,a.splice(i,1)[0]); renderScenes(); save(); } return; }
+  if(d.scd!==undefined){ var j=+d.scd, arr=state.studio.scenes; if(j<arr.length-1){ arr.splice(j+1,0,arr.splice(j,1)[0]); renderScenes(); save(); } return; }
+
+  runBtn(b.id);
 });
 
 /* input & change */
@@ -1591,7 +2328,7 @@ document.addEventListener("input", function(e){
   var t = e.target; if(!t || !t.dataset) return; var d = t.dataset;
   if(d.cred!==undefined){
     state.cred[d.cred] = Number(t.value)||0;
-    var tot=0; SERVICES.forEach(function(sv){ sv.accounts.forEach(function(a,i){ tot += Number(state.cred[sv.id+i])||0; }); });
+    var tot=0; allSvc().forEach(function(sv){ sv.accounts.forEach(function(a,i){ tot += Number(state.cred[sv.id+i])||0; }); });
     $("credTotal").textContent = tot.toLocaleString("id-ID");
     var row = t.closest ? t.closest(".subRow") : null;
     if(row){ var c=Number(t.value)||0, bd=row.querySelector(".badge");
@@ -1623,7 +2360,22 @@ document.addEventListener("change", function(e){
   if(d.photo!==undefined){ handlePhoto(t, d.photo); return; }
   if(t.id==="pRasio" || t.id==="pPrefix"){ readProject(); save(); renderFFmpeg(); renderScenes(); renderSideStatus(); }
 });
-function openModal(id){ var m = $(id); if(!m) return; m.classList.add("on"); document.body.style.overflow="hidden"; }
+function renderSvcList(){
+  var box = $("svcAddList"); if(!box) return;
+  if(!state.svcAdd.length){ box.innerHTML = '<span class="note">Belum ada. Contoh yang layak ditambah: NotebookLM (<code>https://notebook.google.com/</code>), ChatGPT, Claude, CapCut — masukin yang benar-benar kamu pakai.</span>'; return; }
+  box.innerHTML = state.svcAdd.map(function(sv){
+    return '<div class="subRow" style="grid-template-columns:minmax(0,1fr) auto">'
+      + '<span><span class="subAlias">'+esc(sv.name)+'</span><span class="subMeta">'+esc(sv.sub)+' · '+esc(urlOf(sv))+'</span></span>'
+      + '<span><a class="btn sm" href="'+esc(safeUrl(urlOf(sv)))+'" target="_blank" rel="noopener noreferrer">Buka ↗</a> '
+      +   '<button class="svcPick" data-svcdel="'+esc(sv.id)+'">hapus</button></span>'
+      + '</div>';
+  }).join("");
+}
+function openModal(id){ var m = $(id); if(!m) return; if(id==="svcModal") renderSvcList(); m.classList.add("on"); document.body.style.overflow="hidden"; }
+document.addEventListener("click", function(e){
+  var t = e.target && e.target.closest ? e.target.closest("[data-close]") : null;
+  if(t) closeModals();
+}, true);
 function closeModals(){ Array.prototype.forEach.call(document.querySelectorAll(".modal.on"), function(m){ m.classList.remove("on"); }); document.body.style.overflow=""; }
 document.addEventListener("keydown", function(e){
   if(e.key==="Escape") closeModals();
@@ -1650,6 +2402,8 @@ function handlePhoto(input, key){
 (function boot(){
   applyHash();
   renderAll();
+  syncTopH();
+  requestAnimationFrame(syncTopH);
   syncHash();
   bootSW();
   if($( "dHint")) $("dHint").textContent = STAGES[state.stage-1].hint;
