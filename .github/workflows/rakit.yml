@@ -1,0 +1,58 @@
+name: rakit-index
+# Merakit index.html dari parts/0*.txt setelah semua part terkirim.
+# Aman: tidak menyimpan/merah-rahasia apa pun, hanya memindahkan file repo.
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  rakit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gabungkan parts menjadi index.html
+        run: |
+          set -eu
+          S=$GITHUB_STEP_SUMMARY
+          if [ ! -f parts/_done ]; then
+            echo "parts/_done belum ada -> run ini dilewati (belum ada perakitan)." | tee -a "$S"
+            exit 0
+          fi
+          : > index.html
+          for f in $(ls parts/0*.txt | sort); do
+            awk '{print}' "$f" >> index.html
+          done
+          B=$(wc -c < index.html | tr -d ' ')
+          L=$(wc -l < index.html | tr -d ' ')
+          {
+            echo "## Perakitan index.html v5"
+            echo ""
+            echo "| cek | hasil |"
+            echo "| --- | --- |"
+            echo "| part digabung | $(ls parts/0*.txt | wc -l | tr -d ' ') |"
+            echo "| byte | $B |"
+            echo "| baris | $L (target 2423) |"
+            echo "| sha256 | \`$(sha256sum index.html | cut -c1-32)...\` |"
+            for m in 'kenken-studio-v5' '6 MODUL PRODUKSI' '#0c0c1e' 'BAHAN SALIN' 'Kenken Studio' 'meja-akun'; do
+              echo "| grep $m | $(grep -c -- "$m" index.html || true) |"
+            done
+            echo "| section buka/tutup | $(grep -o '<section' index.html | wc -l | tr -d ' ') / $(grep -o '</section>' index.html | wc -l | tr -d ' ') |"
+            echo "| pre buka/tutup | $(grep -o '<pre' index.html | wc -l | tr -d ' ') / $(grep -o '</pre>' index.html | wc -l | tr -d ' ') |"
+          } | tee -a "$S"
+          if [ "$L" != "2423" ]; then echo "GAGAL: jumlah baris $L, bukan 2423" | tee -a "$S"; exit 1; fi
+          awk '/^<script>$/{f=1;next} /^<\/script>$/{f=0} f' index.html > /tmp/app.js
+          node --check /tmp/app.js
+          echo "| node --check app.js | OK ($(wc -l < /tmp/app.js | tr -d ' ') baris) |" | tee -a "$S"
+          node -e 'JSON.parse(require("fs").readFileSync("manifest.webmanifest","utf8"));console.log("| manifest.webmanifest JSON | OK |")' | tee -a "$S"
+          grep -q 'kenken-studio-v5' sw.js && echo "| sw.js | versi kenken-studio-v5 |" | tee -a "$S"
+      - name: Simpan hasil ke repo
+        run: |
+          set -eu
+          if [ ! -f parts/_done ]; then exit 0; fi
+          git config user.name "Kenken Assemble"
+          git config user.email "assemble@users.noreply.github.com"
+          git rm -r --quiet parts
+          git add index.html
+          git commit -m "rakit index.html v5 dari parts [skip ci]" --quiet
+          git push --quiet

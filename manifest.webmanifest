@@ -1,17 +1,16 @@
 {
   "name": "Kenken Studio",
   "short_name": "Kenken",
-  "description": "Daftar akun AI (alias saja) + papan alur 5 tahap DUNIA_MK + Studio (Character Bible, daftar adegan, FFmpeg). Jalan offline di hp/tablet.",
-  "lang": "id",
-  "dir": "ltr",
+  "description": "Papan alur produksi DUNIA_MK + daftar akun AI (alias saja). Jalan offline, tanpa kredensial.",
+  "id": "kenken-studio",
   "start_url": "./",
   "scope": "./",
-  "id": "kenken-studio",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
   "background_color": "#08070a",
-  "theme_color": "#0b090d",
+  "theme_color": "#08070a",
+  "lang": "id",
+  "dir": "ltr",
   "categories": ["productivity", "utilities"],
   "icons": [
     { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
@@ -20,8 +19,8 @@
     { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ],
   "shortcuts": [
-    { "name": "Studio DUNIA_MK", "short_name": "Studio", "url": "./#tab=studio", "description": "Proyek, Character Bible, daftar adegan, FFmpeg" },
-    { "name": "Pipeline 5 Tahap", "short_name": "Pipeline", "url": "./#tab=pipeline&stage=1", "description": "Naskah sampai upload" },
-    { "name": "Checklist", "short_name": "Checklist", "url": "./#tab=checklist", "description": "Cek langkah satu video" }
+    { "name": "Modul & Pipeline", "short_name": "Modul", "url": "./#tab=pipeline&stage=0", "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }] },
+    { "name": "Studio DUNIA_MK", "short_name": "Studio", "url": "./#tab=studio", "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }] },
+    { "name": "Checklist", "short_name": "Checklist", "url": "./#tab=checklist", "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }] }
   ]
 }
