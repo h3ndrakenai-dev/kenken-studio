@@ -1,6 +1,6 @@
 name: cek-kode
-# Penjaga mutu: tiap ada perubahan di engine/studio/workflow, cek sintaks + render sungguhan.
-# Kesimpulan ditulis ke Step Summary biar bisa dibaca publik tanpa login.
+# Penjaga mutu tiap commit: sintaks python + JSON + JS, lalu render SUNGGUHAN 1 scene.
+# Kalau gagal, penyebabnya dibuka sebagai issue (bisa dibaca publik tanpa login).
 on:
   push:
     paths:
@@ -12,6 +12,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  issues: write
 jobs:
   cek:
     runs-on: ubuntu-latest
@@ -20,6 +21,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: pasang ffmpeg (kalau belum ada, jangan di-skip diam-diam)
+        run: |
+          set -e
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            echo "ffmpeg belum ada -> install"
+            sudo apt-get update -y
+            sudo apt-get install -y ffmpeg
+          fi
+          if ! command -v fc-match >/dev/null 2>&1; then
+            sudo apt-get install -y fontconfig fonts-dejavu-core
+          fi
+          ffmpeg -version | head -1
+          ffmpeg -hide_banner -filters 2>/dev/null | egrep -c 'zoompan|xfade|subtitles|drawtext' | xargs -I{} echo "filter penting ketemu: {}/4"
+          ffmpeg -hide_banner -filters 2>/dev/null | egrep -q 'gradients' && echo "gradients: ada" || echo "gradients: TIDAK ADA"
+          fc-match "DejaVu Sans" || true
       - name: py_compile semua engine
         run: |
           set -e
@@ -48,10 +64,8 @@ jobs:
         run: |
           set -e
           if [ -f studio/app.js ]; then node --check studio/app.js && echo "OK   studio/app.js"; fi
-      - name: render.py smoke test (1 scene, beneran jadi mp4)
+      - name: render.py smoke test (1 scene, mp4 beneran)
         run: |
-          sudo apt-get update -qq >/dev/null 2>&1 || true
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null 2>&1 || true
           mkdir -p /tmp/t
           python3 engine/render.py --help >/dev/null 2>&1; CLI=$?
           cat > /tmp/t/m.json <<'JSON'
@@ -63,22 +77,36 @@ jobs:
           JSON
           python3 engine/render.py /tmp/t/m.json --out /tmp/t/out > /tmp/r.log 2>&1
           RC=$?
+          REP="tidak ada report.json"
+          if [ -f /tmp/t/out/CEK/report.json ]; then
+            REP=$(python3 -c "import json;d=json.load(open('/tmp/t/out/CEK/report.json'));print(d['resolution'],d['fps'],str(d['duration_s'])+'s',str(d['size_mb'])+'MB',d['decode_test'])")
+          fi
           {
             echo "## 🔬 render smoke test"
             echo ""
             echo "- ffmpeg: \`$(ffmpeg -version 2>/dev/null | head -1)\`"
-            echo "- --help rc: $CLI"
-            echo "- render rc: **$RC**"
-            if [ -f /tmp/t/out/CEK/report.json ]; then
-              echo "- report: \`$(python3 -c "import json;d=json.load(open('/tmp/t/out/CEK/report.json'));print(d['resolution'],d['fps'],d['duration_s'],'s',d['size_mb'],'MB',d['decode_test'])")\`"
-            fi
+            echo "- rc --help: $CLI · rc render: **$RC**"
+            echo "- report: $REP"
             echo ""
             echo '```text'
-            tail -28 /tmp/r.log
+            tail -30 /tmp/r.log
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
           exit $RC
-      - name: ringkasan cek
+      - name: kalau gagal, buka issue berisi log
+        if: failure()
+        run: |
+          {
+            echo "Run: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo ""
+            echo '```text'
+            tail -45 /tmp/r.log 2>/dev/null || echo "(log render tidak ada - gagal sebelum step render)"
+            echo '```'
+          } > /tmp/body.md
+          gh issue create --title "cek-kode: render uji gagal (run ${{ github.run_number }})" --body-file /tmp/body.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: ringkasan kalau lolos
         if: success()
         run: |
-          { echo "## ✅ semua cek lewat"; echo ""; echo "engine: $(ls engine/*.py | wc -l) modul · studio: $(ls studio 2>/dev/null | wc -l) file · workflow: $(ls .github/workflows | wc -l)"; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "## ✅ semua cek lewat"; echo ""; echo "engine: $(ls engine/*.py | wc -l) modul · studio: $(ls studio | wc -l) file · workflow: $(ls .github/workflows | wc -l)"; } >> "$GITHUB_STEP_SUMMARY"
