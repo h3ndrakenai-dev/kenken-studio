@@ -1,0 +1,297 @@
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(b){ b.classList.toggle("on", b.getAttribute("data-tab")===id); });
+  Array.prototype.forEach.call(document.querySelectorAll(".pane"), function(p){ p.classList.toggle("on", p.id==="pane-"+id); });
+  window.scrollTo({top:0, behavior:"smooth"});
+  if(!silent) syncHash(); save();
+}
+function syncHash(){
+  var h = "#tab=" + state.tab + "&stage=" + state.stage + "&svc=" + state.sel;
+  if(location.hash !== h && history.replaceState) history.replaceState(null,"",h);
+}
+function readHash(){
+  var raw = (location.hash||"").replace(/^#/,"");
+  if(!raw) return {};
+  var o = {};
+  raw.split("&").forEach(function(kv){ var p = kv.split("="); if(p.length>1) o[decodeURIComponent(p[0])] = decodeURIComponent(p[1]); });
+  return o;
+}
+function applyHash(){
+  var h = readHash();
+  if(h.svc && svcById(h.svc)) state.sel = h.svc;
+  if(h.stage){ var n = parseInt(h.stage,10); if(n>=1 && n<=5) state.stage = n; }
+  var t = h.tab || (h.cast || h.scene ? "studio" : null);
+  setTab(t || state.tab, true);
+}
+
+/* ---------- render utama ---------- */
+function renderAll(){
+  renderSidebar(); renderStages(); renderStage(); renderAccount();
+  renderCheck(); renderProj(); renderProject(); renderCast(); renderScenes(); renderFFmpeg();
+  renderPwa(); renderSideStatus();
+}
+
+function runBtn(id){
+  switch(id){
+    case "copyAll": copy(summaryText(), "Ringkasan alur + studio tersalin"); break;
+    case "copyStage": copy(stageSummary(state.stage), "Tahap " + state.stage + " tersalin"); break;
+    case "prevStage": if(state.stage>1){ state.stage--; renderStage(); syncHash(); } break;
+    case "nextStage": if(state.stage<5){ state.stage++; renderStage(); syncHash(); } break;
+    case "scrClose": {
+      stopFrame(); clearTimeout(tryTimer);
+      state.panelOff = true; renderScreen(); save();
+      toast("Panel ditutup — frame dihentikan");
+      break;
+    }
+    case "scrClose2":
+      stopFrame(); clearTimeout(tryTimer); state.panelOff = true; renderScreen(); save();
+      toast("Panel ditutup — frame dihentikan"); break;
+    case "scrShow": case "scrReload": {
+      state.panelOff = false; renderScreen(); save();
+      break;
+    }
+    case "scrEditBtn": {
+      var row = $("scrEditRow"); if(!row) break;
+      row.hidden = !row.hidden;
+      if(!row.hidden && $("scrUrlInp")) $("scrUrlInp").focus();
+      break;
+    }
+    case "scrUrlSave": {
+      var rawV = ($("scrUrlInp")||{}).value || "";
+      var v = safeUrl(rawV);
+      if(!v){ toast("URL tidak valid — harus http/https, tanpa spasi"); break; }
+      state.svcUrl[state.sel] = v;
+      renderSidebar(); renderAccount(); save();
+      toast("URL tersimpan di perangkat → " + v);
+      break;
+    }
+    case "scrUrlReset": {
+      delete state.svcUrl[state.sel];
+      renderSidebar(); renderAccount(); save();
+      toast("URL kembali ke bawaan");
+      break;
+    }
+    case "scrTry": case "scrTryF": {
+      state.embed[state.sel] = curSvc().blocked ? "push" : "auto";
+      renderScreen(); save();
+      toast("Mencoba menampilkan " + curSvc().name + " di panel… (kalau ditolak, balik ke tombol otomatis)");
+      break;
+    }
+    case "scrStop": {
+      state.embed[state.sel] = "off"; renderScreen(); save(); toast("Mode tab saja (tanpa percobaan frame)");
+      break;
+    }
+    case "saveSvc": {
+      var nm = (($("svNama")||{}).value||"").trim();
+      var uu = safeUrl((($("svUrl")||{}).value||"").trim());
+      if(!nm){ toast("Isi nama layanan dulu"); break; }
+      if(!uu){ toast("Isi URL-nya dulu (https://...)"); break; }
+      var alias = (($("svAlias")||{}).value||"").trim() || (nm.toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,22) || "layanan") + "-01";
+      var idf = "c" + Date.now().toString(36);
+      state.svcAdd.push({
+        id: idf, mono: nm.slice(0,2).toUpperCase(), name: nm.slice(0,48),
+        sub: (($("svSub")||{}).value||"").trim().slice(0,80) || "layanan tambahan",
+        stage: parseInt((($("svStage")||{}).value||"3"),10), url: uu, embed: false, dot: "on",
+        accounts: [{alias: alias.slice(0,40), meta: "ditambahkan manual · alias saja", cred: 0}],
+        blocks: [], notes: ["Layanan tambahan dari kamu sendiri. Kalau panel kanan kosong, berarti situs menolak di-embed — pakai tombol Buka di tab baru."]
+      });
+      state.cred[idf+"0"] = 0;
+      state.sel = idf;
+      $("svNama").value=""; $("svUrl").value=""; $("svSub").value=""; $("svAlias").value="";
+      renderSvcList(); renderSidebar(); renderAccount(); renderSideStatus(); save();
+      closeModals(); setTab("account", true);   /* dulu modal tetap terbuka jadi terasa "tombol mati" */
+      toast(nm + " ditambahkan ke sidebar");
+      break;
+    }
+    case "resetCred":
+      allSvc().forEach(function(s){ s.accounts.forEach(function(a,i){ state.cred[s.id+i]=(a.cred||0); }); });
+      renderSidebar(); renderAccount(); renderSideStatus(); save(); toast("Kredit kembali ke contoh");
+      break;
+    case "clearChk": state.chk = CHECK.map(function(){ return false; }); renderCheck(); save(); toast("Checklist dikosongkan"); break;
+    case "copyChk":
+      copy(CHECK.map(function(c,i){ return (state.chk[i] ? "[x] " : "[ ] ") + c[0] + " — " + c[1]; }).join("\n"), "Checklist tersalin");
+      break;
+    case "saveProj": readProject(); save(); renderFFmpeg(); renderScenes(); renderSideStatus(); syncHash(); toast("Proyek disimpan di perangkat ini"); break;
+    case "copyProj": readProject(); save(); renderFFmpeg(); renderSideStatus(); copy(projectBrief(), "Brief proyek tersalin"); break;
+    case "addChar":
+      state.studio.cast.push({id:nid(), nama:"", peran:"", wajah:"", rambut:"", baju:"", warna:"", files:{}});
+      renderCast(); save(); toast("Tokoh ditambahkan — isi nama & fotonya");
+      break;
+    case "copyAllBrief": copy(allBrief(), "Semua BRIEFING 0 tersalin"); break;
+    case "resetCast":
+      if(!window.confirm("Kembalikan daftar tokoh ke contoh awal? Isianmu di Character Bible akan hilang.")) return;
+      state.studio.cast = seedCast(); previews = {}; renderCast(); save(); toast("Character Bible dipulihkan");
+      break;
+    case "addScene":
+      var last = state.studio.scenes[state.studio.scenes.length-1];
+      state.studio.scenes.push({id:nid(), ep:last?last.ep:1, p:last?last.p+1:1, s:1, judul:"", durasi:10, status:"antre", prompt:""});
+      renderScenes(); save(); toast("Adegan ditambahkan");
+      break;
+    case "copyAllScenes": copy(allScenes(), "Semua prompt adegan tersalin"); break;
+    case "resetScenes":
+      if(!window.confirm("Kembalikan daftar adegan ke contoh awal?")) return;
+      state.studio.scenes = seedScenes(); renderScenes(); save(); toast("Daftar adegan dipulihkan");
+      break;
+    case "wipeData":
+      if(!window.confirm("Hapus SEMUA data lokal (kredit, checklist, proyek, Character Bible, adegan) dari perangkat ini?")) return;
+      try{ localStorage.removeItem(KEY); }catch(err){}
+      previews = {}; state.cred = {}; state.chk = CHECK.map(function(){return false;}); state.proj = {};
+      state.studio = {project:{judul:"", prefix:"BDPS", rasio:"16:9", durasi:"40", bahasa:"Indonesia", episode:9}, cast:seedCast(), scenes:seedScenes()};
+      SERVICES.forEach(function(s){ s.accounts.forEach(function(a,i){ state.cred[s.id+i]=a.cred; }); });
+      renderAll(); toast("Semua data lokal dibersihkan");
+      break;
+    case "chkUpdate":
+      if(swReg && swReg.update){ swReg.update().then(function(){ toast("Dicek — versi terbaru akan ambil otomatis"); }, function(){ toast("Gagal cek pembaruan"); }); }
+      else toast("Offline checker belum aktif di browser ini");
+      break;
+    case "installBtn":
+      if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then(function(){ deferredPrompt=null; $("installBtn").hidden=true; }); }
+      else openModal("installModal");
+      break;
+  }
+}
+
+/* ---------- events ---------- */
+document.addEventListener("keydown", function(e){
+  if(e.key!=="Enter" && e.key!==" ") return;
+  var el = e.target && e.target.closest ? e.target.closest("[data-pick]") : null;
+  if(!el) return;
+  e.preventDefault();
+  el.dispatchEvent(new MouseEvent("click",{bubbles:true}));
+});
+document.addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest("[data-pick],[data-svc],[data-svcdel],[data-tab],[data-stage],[data-open],[data-close],[data-copytext],#copyAll,#copyStage,#copyPrompt,#prevStage,#nextStage,#resetCred,#clearChk,#copyChk,#saveProj,#copyProj,#addChar,#copyAllBrief,#resetCast,#addScene,#copyAllScenes,#resetScenes,#wipeData,#chkUpdate,#installBtn,#scrEditBtn,#scrUrlSave,#scrUrlReset,#scrTry,#scrReload,#scrStop,#scrClose,#scrClose2,#scrTryF,#scrShow,#saveSvc,[data-brief],[data-chardel],[data-scenecopy],[data-scdel],[data-scu],[data-scd]") : null;
+  if(!b) return;
+  var d = b.dataset;
+  if(d.svc){ state.sel = d.svc; state.panelOff = false; setTab("account", true); renderSidebar(); renderAccount(); save(); syncHash(); return; }
+  if(d.pick){
+    if(e.target.closest && e.target.closest("a.svcExt")) return;
+    state.sel = d.pick; state.embed[d.pick] = "auto"; state.panelOff = false;
+    setTab("account", true); renderSidebar(); renderAccount(); save(); syncHash();
+    if(!safeUrl(urlOf(curSvc()))) toast(curSvc().name + " belum punya URL — klik Ubah URL");
+    return;
+  }
+  if(d.svc!==undefined) return;
+  if(d.tab){ setTab(d.tab); if(d.stage) state.stage = parseInt(d.stage,10); renderStage(); return; }
+  if(d.stage){ state.stage = parseInt(d.stage,10); renderStage(); syncHash(); return; }
+  if(d.open){ openModal(d.open); return; }
+  if(d.close !== undefined){ closeModals(); return; }   /* data-close tidak punya nilai => "" => kalau dicek truthy, close jadi MATI */
+  if(d.copytext){ var src=$(d.copytext); if(src) copy(src.textContent, "Tersalin"); return; }
+  if(d.svcdel !== undefined){
+    var gone = d.svcdel;
+    if(!window.confirm("Hapus layanan ini dari daftar? (catatan kreditnya ikut hilang, file foto/akun aslimu tidak tersentuh)")) return;
+    state.svcAdd = state.svcAdd.filter(function(x){ return x.id !== gone; });
+    if(state.svcUrl) delete state.svcUrl[gone];
+    if(state.embed) delete state.embed[gone];
+    if(state.sel === gone) state.sel = "flow";
+    renderSvcList(); renderSidebar(); renderAccount(); renderSideStatus(); save();
+    toast("Layanan dihapus"); return;
+  }
+  if(d.brief!==undefined){ copy(briefFor(+d.brief), "BRIEFING 0 " + (state.studio.cast[+d.brief] ? state.studio.cast[+d.brief].nama : "") + " tersalin"); return; }
+  if(d.chardel!==undefined){
+    if(!window.confirm("Hapus tokoh ini dari Character Bible? (catatan saja, file foto di HP-mu tidak ikut terhapus)")) return;
+    state.studio.cast.splice(+d.chardel,1); renderCast(); renderScenes(); save(); renderSideStatus(); toast("Tokoh dihapus"); return;
+  }
+  if(d.scenecopy!==undefined){ copy(scenePrompt(+d.scenecopy), "Prompt adegan tersalin"); return; }
+  if(d.scdel!==undefined){ state.studio.scenes.splice(+d.scdel,1); renderScenes(); save(); toast("Adegan dihapus"); return; }
+  if(d.scu!==undefined){ var i=+d.scu; if(i>0){ var a=state.studio.scenes; a.splice(i-1,0,a.splice(i,1)[0]); renderScenes(); save(); } return; }
+  if(d.scd!==undefined){ var j=+d.scd, arr=state.studio.scenes; if(j<arr.length-1){ arr.splice(j+1,0,arr.splice(j,1)[0]); renderScenes(); save(); } return; }
+
+  runBtn(b.id);
+});
+
+/* input & change */
+document.addEventListener("input", function(e){
+  var t = e.target; if(!t || !t.dataset) return; var d = t.dataset;
+  if(d.cred!==undefined){
+    state.cred[d.cred] = Number(t.value)||0;
+    var tot=0; allSvc().forEach(function(sv){ sv.accounts.forEach(function(a,i){ tot += Number(state.cred[sv.id+i])||0; }); });
+    $("credTotal").textContent = tot.toLocaleString("id-ID");
+    var row = t.closest ? t.closest(".subRow") : null;
+    if(row){ var c=Number(t.value)||0, bd=row.querySelector(".badge");
+      row.className = "subRow" + (c===0 ? " zero" : "");
+      if(bd){ bd.className = "badge " + (c>=200?"b4":(c>=100?"b2":"b1")) + " right"; bd.textContent = c===0?"habis":(c>=200?"aman":"cek"); }
+    }
+    renderSideStatus(); save(); return;
+  }
+  if(d.cast!==undefined){
+    var c = state.studio.cast[+d.cast]; if(c){ c[d.cf] = t.value; save(); castStats(); }
+    if(d.cf==="nama" || d.cf==="peran"){ /* tanpa rebuild penuh biar fokus tidak hilang */ }
+    return;
+  }
+  if(d.scene!==undefined){
+    var s = state.studio.scenes[+d.scene]; if(!s) return;
+    var k = d.sf;
+    if(k==="ep"||k==="p"||k==="s"||k==="durasi") s[k] = Math.max(1, parseInt(t.value,10)||1);
+    else s[k] = t.value;
+    var codeEl = $("scCode"+(+d.scene)); if(codeEl) codeEl.textContent = sceneCode(s);
+    save(); sceneStats(); return;
+  }
+  if(["pJudul","pPrefix","pRasio","pDurasi","pBasa","pEp"].indexOf(t.id)>=0){ readProject(); save(); renderSideStatus(); return; }
+});
+document.addEventListener("change", function(e){
+  var t = e.target; if(!t || !t.dataset) return; var d = t.dataset;
+  if(d.chk!==undefined){ state.chk[+d.chk] = t.checked; renderCheck(); save(); return; }
+  if(d.proj!==undefined){ state.proj[d.proj] = t.value; save(); renderSideStatus(); return; }
+  if(d.sstat!==undefined){ var s = state.studio.scenes[+d.sstat]; if(s){ s.status = t.value; save(); sceneStats(); } return; }
+  if(d.photo!==undefined){ handlePhoto(t, d.photo); return; }
+  if(t.id==="pRasio" || t.id==="pPrefix"){ readProject(); save(); renderFFmpeg(); renderScenes(); renderSideStatus(); }
+});
+function renderSvcList(){
+  var box = $("svcAddList"); if(!box) return;
+  if(!state.svcAdd.length){ box.innerHTML = '<span class="note">Belum ada. Contoh yang layak ditambah: NotebookLM (<code>https://notebook.google.com/</code>), ChatGPT, Claude, CapCut — masukin yang benar-benar kamu pakai.</span>'; return; }
+  box.innerHTML = state.svcAdd.map(function(sv){
+    return '<div class="subRow" style="grid-template-columns:minmax(0,1fr) auto">'
+      + '<span><span class="subAlias">'+esc(sv.name)+'</span><span class="subMeta">'+esc(sv.sub)+' · '+esc(urlOf(sv))+'</span></span>'
+      + '<span><a class="btn sm" href="'+esc(safeUrl(urlOf(sv)))+'" target="_blank" rel="noopener noreferrer">Buka ↗</a> '
+      +   '<button class="svcPick" data-svcdel="'+esc(sv.id)+'">hapus</button></span>'
+      + '</div>';
+  }).join("");
+}
+function openModal(id){ var m = $(id); if(!m) return; if(id==="svcModal") renderSvcList(); m.classList.add("on"); document.body.style.overflow="hidden"; }
+document.addEventListener("click", function(e){
+  var t = e.target && e.target.closest ? e.target.closest("[data-close]") : null;
+  if(t) closeModals();
+}, true);
+function closeModals(){ Array.prototype.forEach.call(document.querySelectorAll(".modal.on"), function(m){ m.classList.remove("on"); }); document.body.style.overflow=""; }
+document.addEventListener("keydown", function(e){
+  if(e.key==="Escape") closeModals();
+  if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==="k"){ e.preventDefault(); openModal("promptModal"); }
+});
+
+/* foto Character Bible: pratinjau lokal saja, yang disimpan hanya nama file */
+function handlePhoto(input, key){
+  var idx = +key.split("|")[0], angle = key.split("|")[1];
+  var c = state.studio.cast[idx]; if(!c) return;
+  var f = input.files && input.files[0];
+  if(!f){ toast("Tidak ada file dipilih"); return; }
+  if(!/^image\//.test(f.type)){ toast("Bukan file gambar — batal"); input.value=""; return; }
+  if(!c.files) c.files = {};
+  c.files[angle] = { name:f.name };                        /* HANYA nama file */
+  var idk = c.id + "|" + angle;
+  if(previews[idk]){ try{ URL.revokeObjectURL(previews[idk]); }catch(e){} }
+  try{ previews[idk] = URL.createObjectURL(f); }catch(e){ previews[idk] = null; } /* sementara di memori */
+  save(); renderCast();
+  toast("Pratinjau lokal " + f.name + " — tidak ada yang diunggah");
+}
+
+/* ---------- boot ---------- */
+(function boot(){
+  applyHash();
+  renderAll();
+  syncTopH();
+  requestAnimationFrame(syncTopH);
+  syncHash();
+  bootSW();
+  if($( "dHint")) $("dHint").textContent = STAGES[state.stage-1].hint;
+  window.addEventListener("hashchange", function(){ applyHash(); renderSidebar(); renderAccount(); renderStage(); });
+  if(window.matchMedia){
+    try{
+      var mq = window.matchMedia("(display-mode: standalone)");
+      var onMq = function(){ renderSideStatus(); renderPwa(); };
+      if(mq.addEventListener) mq.addEventListener("change", onMq); else if(mq.addListener) mq.addListener(onMq);
+    }catch(e){}
+  }
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden){ renderSideStatus(); renderPwa(); } });
+})();
+</script>
+</body>
+</html>
