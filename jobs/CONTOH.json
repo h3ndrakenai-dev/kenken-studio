@@ -1,0 +1,21 @@
+{
+  "base_dir": "jobs/CONTOH",
+  "project": "CONTOH_MANIFEST",
+  "episodetitle": "Contoh manifest (isi asli dibuat otomatis oleh engine/naskah.py)",
+  "channel": "DUNIA_MK",
+  "handle": "@dunia_mk",
+  "watermark": "DUNIA_MK",
+  "overlay_template": "cinematic",
+  "output": { "width": 1920, "height": 1080, "fps": 30, "aspect": "16:9" },
+  "scenes": [
+    { "i": 1, "text": "Malam itu lampu desa padam serentak.", "dur": 6.5,
+      "visual": { "type": "gradient", "palette": "horror", "speed": 0.05, "label": "01.2019 | JAWA BARAT" } },
+    { "i": 2, "text": "Tidak ada satu pun yang ingat bunyi terakhir yang mereka dengar.", "dur": 7.5,
+      "visual": { "type": "gradient", "palette": "cold", "speed": 0.04, "label": "" } },
+    { "i": 3, "text": "Dan sampai sekarang, rumah-rumah itu masih berdiri kosong.", "dur": 7.0,
+      "visual": { "type": "gradient", "palette": "blood", "speed": 0.06, "label": "Sisa 12 rumah" } }
+  ],
+  "backsound": { "src": "generated:horror_drone", "volume": 18 },
+  "endscreen": { "channel": "DUNIA_MK", "handle": "@dunia_mk", "effect": "bounce", "dur": 3.4 },
+  "seo": { "title": "Contoh judul", "tags": ["horor", "dunia mk"], "channel": "DUNIA_MK" }
+}
