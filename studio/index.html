@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kenken Studio v6 — judul masuk, MP4 keluar</title>
+<meta name="theme-color" content="#0b0b12">
+<link rel="manifest" href="../manifest.webmanifest">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b12;color:#eceaf6;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:70px}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#0b0b12 70%,rgba(11,11,18,0));padding:16px 16px 10px}
+h1{margin:0;font-size:19px;letter-spacing:.3px}
+h1 span{color:#ff5c5c}
+.sub{margin:2px 0 0;font-size:12.5px;color:#8f8caa}
+main{padding:0 16px;max-width:820px;margin:0 auto}
+.card{background:#14141f;border:1px solid #24243a;border-radius:16px;padding:16px;margin:14px 0}
+.card h2{margin:0 0 4px;font-size:15px}
+.hint{margin:0 0 12px;font-size:12.5px;color:#8f8caa}
+hint code,code{background:#0e0e17;border:1px solid #2c2c46;border-radius:5px;padding:1px 5px;font:12.5px ui-monospace,monospace}
+textarea{width:100%;min-height:96px;background:#0e0e17;color:#fff;border:1px solid #2c2c46;border-radius:12px;padding:14px;font:16px/1.5 inherit;resize:vertical}
+textarea:focus{outline:none;border-color:#ff5c5c}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 2px}
+.chip{background:#0e0e17;border:1px solid #2c2c46;color:#c9c6e4;border-radius:999px;padding:7px 12px;font:13px inherit;cursor:pointer}
+.chip.on{background:#ff5c5c;border-color:#ff5c5c;color:#0b0b12;font-weight:700}
+.lbl{font-size:11px;color:#8f8caa;text-transform:uppercase;letter-spacing:.6px;margin:14px 0 2px}
+button.go{width:100%;background:#ff5c5c;color:#0b0b12;border:0;border-radius:14px;padding:17px;font:700 17px inherit;cursor:pointer;margin-top:12px}
+button.go:active{transform:scale(.99)}
+button.ghost,a.ghost{display:inline-block;background:#0e0e17;color:#c9c6e4;border:1px solid #2c2c46;border-radius:10px;padding:9px 12px;font:13px inherit;cursor:pointer;text-decoration:none}
+pre{background:#0e0e17;border:1px solid #2c2c46;border-radius:12px;padding:12px;overflow:auto;font:12.5px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;margin:10px 0 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.run{border-top:1px solid #24243a;padding:11px 0}
+.run:first-child{border-top:0}
+.rt{font-size:13.5px;font-weight:600;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.badge{font-size:11px;padding:2px 8px;border-radius:999px;background:#24243a;color:#c9c6e4;white-space:nowrap}
+.badge.ok{background:#1f6f43;color:#d6ffe6}
+.badge.no{background:#7a2230;color:#ffd9df}
+.badge.rn{background:#6b5a1a;color:#fff2c2}
+.tm{font-size:11.5px;color:#8f8caa;margin-top:3px}
+.steps{margin:8px 0 0;padding:0;list-style:none;font-size:12.5px}
+.steps li{display:flex;gap:8px;padding:2px 0;color:#c9c6e4;flex-wrap:wrap}
+.steps li b{font-weight:400;color:#8f8caa}
+small{color:#8f8caa}
+.foot{position:fixed;bottom:0;left:0;right:0;background:#101019;border-top:1px solid #24243a;padding:10px 16px;font-size:12px;display:flex;gap:10px;justify-content:space-between;align-items:center}
+.foot a{color:#ff8f8f;text-decoration:none}
+.warn{background:#1d1626;border:1px solid #4a2f5e;border-radius:12px;padding:10px 12px;font-size:12.5px;color:#e6d5f2;margin-top:12px}
+.field{margin-top:12px}
+.field .lbl{margin-top:0}
+textarea.small{min-height:70px;font-size:13.5px}
+.ok{color:#5fd08a}.no{color:#ff6b6b}
+</style>
+</head>
+<body>
+<header>
+  <h1>Kenken <span>Studio</span> v6</h1>
+  <p class="sub">Masuk judul → mesin bikin naskah, VO, gambar, render → keluar MP4 utuh</p>
+</header>
+<main>
+
+<section class="card">
+  <h2>🎬 Kasih judul</h2>
+  <p class="hint">Satu baris aja. Nggak perlu naskah, nggak perlu prompt.</p>
+  <textarea id="judul" placeholder="contoh: Kampung yang Hilang dari Peta, dan Suara di Sumur Tua"></textarea>
+  <div class="lbl">Durasi</div>
+  <div class="chips" id="chMenit"></div>
+  <div class="lbl">Suara</div>
+  <div class="chips" id="chVoice"></div>
+  <div class="lbl">Subtitle</div>
+  <div class="chips" id="chOverlay"></div>
+  <div class="lbl">Lainnya</div>
+  <div class="chips" id="chMore"></div>
+  <button class="go" id="rakit">Rakit perintah mesin →</button>
+  <div class="warn" id="warn" hidden></div>
+</section>
+
+<section class="card" id="outCard" hidden>
+  <h2>📋 Perintah siap</h2>
+  <p class="hint">Tempel tiap baris ke kolom input saat <b>Run workflow</b> (judul → kolom <code>judul</code>, dst). Atau unduh <code>judul.txt</code> biar tinggal dibaca.</p>
+  <pre id="out"></pre>
+  <div class="row" style="margin-top:10px">
+    <button class="ghost" id="copyCmd">Salin perintah</button>
+    <button class="ghost" id="dlTxt">Unduh judul.txt</button>
+    <a class="ghost" id="linkRun" target="_blank" rel="noopener">Buka tab Actions ▶</a>
+  </div>
+  <p class="hint" style="margin-top:12px">Kunci API <b>tidak pernah</b> lewat halaman ini — semuanya di GitHub Secrets.</p>
+</section>
+
+<section class="card">
+  <h2>⏱️ Status mesin</h2>
+  <p class="hint">Diambil langsung dari GitHub Actions. Klik satu baris untuk lihat etape mana yang sedang jalan.</p>
+  <div class="row"><button class="ghost" id="refresh">Muat ulang</button><small id="last">belum dimuat</small></div>
+  <div id="runs" style="margin-top:8px"><small>Belum dimuat.</small></div>
+</section>
+
+<section class="card">
+  <h2>🧾 Bahan salin metadata</h2>
+  <p class="hint">Tempel isi <code>metadata.json</code> (dari artifact) → judul / deskripsi / tag / chapter siap salin buat YouTube Studio.</p>
+  <textarea id="metaJson" class="small" placeholder='{"title":"...","description":"...","tags":["..."]}'></textarea>
+  <div class="row" style="margin-top:10px"><button class="ghost" id="parseMeta">Baca</button></div>
+  <div id="metaOut"></div>
+</section>
+
+<section class="card">
+  <h2>🔧 Sekali seumur hidup</h2>
+  <ol style="font-size:13.5px;padding-left:20px;margin:0">
+    <li>Isi secret <code>GEMINI_API_KEY</code> (wajib).</li>
+    <li>Opsional: <code>YOUTUBE_CLIENT_ID</code> + <code>YOUTUBE_REFRESH_TOKEN</code> dari <code>engine/login_youtube.py</code>.</li>
+    <li>Opsional: variabel <code>MODEL_SCRIPT</code> / <code>MODEL_TTS</code> / <code>MODEL_IMAGE</code>.</li>
+    <li>Jalankan workflow <b>judul-ke-mp4</b>. Selesai.</li>
+  </ol>
+  <div class="row" style="margin-top:12px">
+    <a class="ghost" target="_blank" rel="noopener" href="https://github.com/h3ndrakenai-dev/kenken-studio/settings/secrets/actions">Secrets</a>
+    <a class="ghost" target="_blank" rel="noopener" href="https://github.com/h3ndrakenai-dev/kenken-studio/actions/workflows/judul-ke-mp4.yml">Workflow</a>
+    <a class="ghost" target="_blank" rel="noopener" href="https://github.com/h3ndrakenai-dev/kenken-studio/blob/main/ENGINE.md">Manual mesin</a>
+  </div>
+</section>
+
+</main>
+<div class="foot"><a href="../index.html">← balik ke v5</a><span>v6 · mesin jalan di GitHub Actions</span></div>
+<script src="app.js"></script>
+</body>
+</html>
